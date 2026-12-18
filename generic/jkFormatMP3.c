@@ -1,6 +1,6 @@
 
 /*
- * Copyright (C) 2000-2002 Kare Sjolander <xxxxxxxxxxxxxxxxxx>
+ * Copyright (C) 2000-2002 Kare Sjolander
  *
  * This file is part of the Snack Sound Toolkit.
  * The latest version can be found at http://www.speech.kth.se/snack/
