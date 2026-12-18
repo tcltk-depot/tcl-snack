@@ -49,6 +49,9 @@ static int littleEndian = 0;
 
 static int minNumChan = 1;
 
+/* Patch for deprecated _snd_pcm_mmap_hw_ptr */
+static snd_pcm_uframes_t hw_bufsize = 0;
+
 int
 SnackAudioOpen(ADesc *A, Tcl_Interp *interp, char *device, int mode, int freq,
 	       int nchannels, int encoding)
@@ -135,6 +138,10 @@ SnackAudioOpen(ADesc *A, Tcl_Interp *interp, char *device, int mode, int freq,
     Tcl_AppendResult(interp, "Failed setting HW params.", NULL);
     return TCL_ERROR;
   }
+
+  /* Patch for deprecated _snd_pcm_mmap_hw_ptr */
+  snd_pcm_hw_params_get_buffer_size (hw_params, &hw_bufsize);
+
   snd_pcm_hw_params_free(hw_params);
   snd_pcm_prepare(A->handle);
   if (A->mode == RECORD) {
@@ -155,8 +162,11 @@ SnackAudioClose(ADesc *A)
 {
   if (A->debug > 1) Snack_WriteLog("  Enter SnackAudioClose\n");
 
-  snd_pcm_drop(A->handle);
-  snd_pcm_close(A->handle);
+  if (A->handle) {
+    snd_pcm_drop(A->handle);
+    snd_pcm_close(A->handle);
+    A->handle = NULL;
+  }
 
   if (A->debug > 1) Snack_WriteLog("  Exit SnackAudioClose\n");
 
@@ -201,6 +211,9 @@ SnackAudioPost(ADesc *A)
 {
   int i;
   static char buf[64];
+
+  /* Patch for deprecated _snd_pcm_mmap_hw_ptr */
+  return;
 
   if (A->debug > 1) Snack_WriteLog("  Enter SnackAudioPost\n");
 
@@ -267,12 +280,11 @@ SnackAudioWriteable(ADesc *A)
 long
 SnackAudioPlayed(ADesc *A)
 {
-  long avail = _snd_pcm_mmap_hw_ptr(A->handle);
-  
-  if (avail < 0)
-    avail = 0;
-
-  return (avail+A->nPlayed);
+  /* Patch for deprecated _snd_pcm_mmap_hw_ptr */
+  long played = A->nWritten - (hw_bufsize - SnackAudioWriteable(A));
+  if (played < 0)
+    return 0;
+  return (played);
 }
 
 void
