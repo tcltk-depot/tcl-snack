@@ -40,7 +40,7 @@ void free_dp_f0();
 static int check_f0_params();
 
 int
-Get_f0(Sound *sound, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+Get_f0(Sound *sound, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   float *fdata;
   int done;
@@ -57,7 +57,7 @@ Get_f0(Sound *sound, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
   double framestep2 = 0.0, wind_dur;
 
   int arg, startpos = 0, endpos = -1, fmax, fmin;
-  static CONST84 char *subOptionStrings[] = {
+  static const char *subOptionStrings[] = {
     "-start", "-end", "-maxpitch", "-minpitch", "-progress",
     "-framelength", "-method", "-windowlength", NULL
   };

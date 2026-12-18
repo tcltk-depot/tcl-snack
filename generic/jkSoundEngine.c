@@ -927,12 +927,12 @@ Snack_StopSound(Sound *s, Tcl_Interp *interp)
 extern char defaultOutDevice[];
 
 int
-playCmd(Sound *s, Tcl_Interp *interp, int objc,	Tcl_Obj *CONST objv[])
+playCmd(Sound *s, Tcl_Interp *interp, int objc,	Tcl_Obj *const objv[])
 {
   int startPos = 0, endPos = -1, block = 0, arg, startTime = 0, duration = 0;
   int devChannels = -1, rate = -1, noPeeping = 0;
   double dStart = 0.0, dDuration = 0.0;
-  static CONST84 char *subOptionStrings[] = {
+  static const char *subOptionStrings[] = {
     "-output", "-start", "-end", "-command", "-blocking", "-device", "-filter",
     "-starttime", "-duration", "-devicechannels", "-devicerate", "-nopeeping",
     NULL
@@ -967,7 +967,8 @@ playCmd(Sound *s, Tcl_Interp *interp, int objc,	Tcl_Obj *CONST objv[])
   s->devStr = defaultOutDevice;
 
   for (arg = 2; arg < objc; arg+=2) {
-    int index, length;
+    int index;
+    Tcl_Size length;
     char *str;
     
     if (Tcl_GetIndexFromObj(interp, objv[arg], subOptionStrings,
@@ -1307,11 +1308,11 @@ playCmd(Sound *s, Tcl_Interp *interp, int objc,	Tcl_Obj *CONST objv[])
 extern char defaultInDevice[];
 
 int
-recordCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+recordCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   jkQueuedSound *qs, *p;
   int arg, append = 0, mode, encoding = LIN16;
-  static CONST84 char *subOptionStrings[] = {
+  static const char *subOptionStrings[] = {
     "-input", "-append", "-device", "-fileformat", NULL
   };
   enum subOptions {
@@ -1351,7 +1352,8 @@ recordCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
   s->tmpbuf = NULL;
       
   for (arg = 2; arg < objc; arg+=2) {
-    int index, length;
+    int index;
+    Tcl_Size length;
     char *str;
     
     if (Tcl_GetIndexFromObj(interp, objv[arg], subOptionStrings, "option",
@@ -1523,7 +1525,7 @@ recordCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 int
-stopCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+stopCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   Snack_StopSound(s, interp);
 
@@ -1531,7 +1533,7 @@ stopCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 int
-pauseCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+pauseCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   jkQueuedSound *p;
 
@@ -1686,10 +1688,11 @@ pauseCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 int
-current_positionCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+current_positionCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   int n = -1;
-  int arg, len, type = 0;
+  int arg, type = 0;
+  Tcl_Size len;
   jkQueuedSound *p;
 
   if (soundQueue != NULL) {

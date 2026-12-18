@@ -136,7 +136,7 @@ declare 33 generic {
 }
 declare 34 generic {
  int SaveSound(Sound *s, Tcl_Interp *interp, char *filename,
-	     Tcl_Obj *obj, int objc, Tcl_Obj *CONST objv[],
+	     Tcl_Obj *obj, int objc, Tcl_Obj *const objv[],
 	     int startpos, int len, char *type)
 }
 

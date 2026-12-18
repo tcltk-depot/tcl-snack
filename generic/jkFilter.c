@@ -35,7 +35,7 @@ extern float floatBuffer[];
 
 int
 filterSndCmd(ClientData clientData, Tcl_Interp *interp, int objc,
-	     Tcl_Obj *CONST objv[])
+	     Tcl_Obj *const objv[])
 {
   register Sound *s = (Sound *) clientData;
   int arg, i, inSize, outSize, drain = 1, startpos = 0, endpos = -1, len;
@@ -44,7 +44,7 @@ filterSndCmd(ClientData clientData, Tcl_Interp *interp, int objc,
   Tcl_HashEntry *hPtr;
   Snack_Filter f;
   Snack_StreamInfo si;
-  static CONST84 char *subOptionStrings[] = {
+  static const char *subOptionStrings[] = {
     "-start", "-end", "-continuedrain", "-progress", NULL
   };
   enum subOptions {
@@ -205,10 +205,10 @@ filterSndCmd(ClientData clientData, Tcl_Interp *interp, int objc,
 
 int
 filterObjCmd(ClientData clientData, Tcl_Interp *interp, int objc,
-	     Tcl_Obj *CONST objv[])
+	     Tcl_Obj *const objv[])
 {
   Snack_Filter f = (Snack_Filter) clientData;
-  int length = 0;
+  Tcl_Size length = 0;
   char *string = NULL;
   Tcl_HashEntry *hPtr;
   
@@ -243,7 +243,7 @@ filterObjCmd(ClientData clientData, Tcl_Interp *interp, int objc,
 
 int
 Snack_FilterCmd(ClientData cdata, Tcl_Interp *interp, int objc,
-		Tcl_Obj *CONST objv[])
+		Tcl_Obj *const objv[])
 {
   Snack_FilterType *sf;
   Snack_Filter new = NULL;
@@ -253,7 +253,7 @@ Snack_FilterCmd(ClientData cdata, Tcl_Interp *interp, int objc,
   char *name;
   Tcl_HashTable *hTab = (Tcl_HashTable *) cdata;
   Tcl_HashEntry *hPtr;
-  int length = 0;
+  Tcl_Size length = 0;
   char *string = NULL;
 
   if (objc < 2) {
@@ -321,7 +321,7 @@ typedef struct lowpassFilter {
 typedef struct lowpassFilter *lowpassFilter_t;
 
 Snack_Filter
-lowpassCreateProc(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+lowpassCreateProc(Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   gainFilter_t sf;
   
@@ -337,7 +337,7 @@ lowpassCreateProc(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 
 int
 lowpassConfigProc(Snack_Filter f, Tcl_Interp *interp, int objc,
-	       Tcl_Obj *CONST objv[])
+	       Tcl_Obj *const objv[])
 {
   lowpassFilter_t lf = (lowpassFilter_t) f;
   int arg, arg1 = 0;
@@ -435,7 +435,7 @@ typedef struct mapFilter *mapFilter_t;
 
 int
 mapConfigProc(Snack_Filter f, Tcl_Interp *interp, int objc,
-	       Tcl_Obj *CONST objv[])
+	       Tcl_Obj *const objv[])
 {
   mapFilter_t mf = (mapFilter_t) f;
   int i;
@@ -464,7 +464,7 @@ mapConfigProc(Snack_Filter f, Tcl_Interp *interp, int objc,
 }
 
 Snack_Filter
-mapCreateProc(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+mapCreateProc(Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   mapFilter_t mf;
   
@@ -609,7 +609,7 @@ typedef struct echoFilter *echoFilter_t;
 
 int
 echoConfigProc(Snack_Filter f, Tcl_Interp *interp, int objc,
-	       Tcl_Obj *CONST objv[])
+	       Tcl_Obj *const objv[])
 {
   echoFilter_t rf = (echoFilter_t) f;
   int i;
@@ -715,7 +715,7 @@ echoConfigProc(Snack_Filter f, Tcl_Interp *interp, int objc,
 }
 
 Snack_Filter
-echoCreateProc(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+echoCreateProc(Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   echoFilter_t rf;
 
@@ -865,7 +865,7 @@ typedef struct reverbFilter *reverbFilter_t;
 
 int
 reverbConfigProc(Snack_Filter f, Tcl_Interp *interp, int objc,
-	       Tcl_Obj *CONST objv[])
+	       Tcl_Obj *const objv[])
 {
   reverbFilter_t rf = (reverbFilter_t) f;
   int i;
@@ -962,7 +962,7 @@ reverbConfigProc(Snack_Filter f, Tcl_Interp *interp, int objc,
 }
 
 Snack_Filter
-reverbCreateProc(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+reverbCreateProc(Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   reverbFilter_t rf;
 
@@ -1107,7 +1107,7 @@ typedef struct composeFilter *composeFilter_t;
 
 int
 composeConfigProc(Snack_Filter f, Tcl_Interp *interp, int objc,
-	       Tcl_Obj *CONST objv[])
+	       Tcl_Obj *const objv[])
 {
   composeFilter_t cf = (composeFilter_t) f;
   int i;
@@ -1157,7 +1157,7 @@ composeConfigProc(Snack_Filter f, Tcl_Interp *interp, int objc,
 }
 
 Snack_Filter
-composeCreateProc(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+composeCreateProc(Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   composeFilter_t cf;
   
@@ -1253,7 +1253,7 @@ typedef struct fadeFilter *fadeFilter_t;
 
 int
 fadeConfigProc(Snack_Filter f, Tcl_Interp *interp, int objc,
-	       Tcl_Obj *CONST objv[])
+	       Tcl_Obj *const objv[])
 {
   fadeFilter_t mf = (fadeFilter_t) f;
   char *typestr;
@@ -1309,7 +1309,7 @@ fadeConfigProc(Snack_Filter f, Tcl_Interp *interp, int objc,
 }
 
 Snack_Filter
-fadeCreateProc(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+fadeCreateProc(Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   fadeFilter_t mf;
   

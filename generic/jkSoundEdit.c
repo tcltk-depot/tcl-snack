@@ -279,9 +279,10 @@ Snack_GetSoundData(Sound *s, int pos, void *buf, int nSamples)
 }
 
 int
-lengthCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+lengthCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
-  int arg, len, type = 0, newlen = -1, i;
+  int arg, type = 0, newlen = -1, i;
+  Tcl_Size len;
   char *string = NULL;
 
   if (s->debug > 0) { Snack_WriteLog("Enter lengthCmd\n"); }
@@ -356,7 +357,7 @@ lengthCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 int
-lastIndexCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+lastIndexCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   if (s->debug > 0) { Snack_WriteLog("Enter lastIndexCmd\n"); }
 
@@ -373,12 +374,12 @@ lastIndexCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 int
-insertCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+insertCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   Sound *ins;
   int inspoint, arg, startpos = 0, endpos = -1;
   char *string;
-  static CONST84 char *subOptionStrings[] = {
+  static const char *subOptionStrings[] = {
     "-start", "-end", NULL
   };
   enum subOptions {
@@ -464,7 +465,7 @@ insertCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 int
-cropCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+cropCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   int startpos, endpos, totlen;
 
@@ -495,12 +496,12 @@ cropCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 int
-copyCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+copyCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   int arg, startpos = 0, endpos = -1;
   Sound *master;
   char *string;
-  static CONST84 char *subOptionStrings[] = {
+  static const char *subOptionStrings[] = {
     "-start", "-end", NULL
   };
   enum subOptions {
@@ -582,13 +583,13 @@ copyCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 int
-mixCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+mixCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   int arg, startpos = 0, endpos = -1, i, c, j;
   double mixscale = 1.0, prescale = 1.0;
   Sound *mixsnd;
   char *string;
-  static CONST84 char *subOptionStrings[] = {
+  static const char *subOptionStrings[] = {
     "-start", "-end", "-mixscaling", "-prescaling", "-progress", NULL
   };
   enum subOptions {
@@ -719,12 +720,12 @@ mixCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 int
-appendCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+appendCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   Sound *t, *dummy;
   int arg, startpos = 0, endpos = -1, length = 0;
   char *filetype, *str;
-  static CONST84 char *subOptionStrings[] = {
+  static const char *subOptionStrings[] = {
     "-rate", "-frequency", "-skiphead", "-byteorder", "-channels",
     "-encoding", "-format", "-start", "-end", "-fileformat",
     "-guessproperties", NULL
@@ -787,7 +788,7 @@ appendCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
       }
     case BYTEORDER:
       {
-	int length;
+	Tcl_Size length;
 	char *str = Tcl_GetStringFromObj(objv[arg+1], &length);
 	    
 	if (strncasecmp(str, "littleEndian", length) == 0) {
@@ -887,12 +888,12 @@ appendCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 int
-concatenateCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+concatenateCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   Sound *app;
   char *string;
   int i, arg, offset = 0, smoothjoin = 0;
-  static CONST84 char *subOptionStrings[] = {
+  static const char *subOptionStrings[] = {
     "-smoothjoin", NULL
   };
   enum subOptions {
@@ -981,7 +982,7 @@ concatenateCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 int
-cutCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+cutCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   int start, end;
 
@@ -1111,14 +1112,14 @@ Resample(Sound *s, Sound *t, Tcl_Interp *interp)
 }
 
 int
-convertCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+convertCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   int arg, i, j;
   int samprate = s->samprate, nchannels = s->nchannels;
   int encoding = s->encoding, sampsize = s->sampsize;
   int snchan = s->nchannels;
   Sound *t = NULL;
-  static CONST84 char *subOptionStrings[] = {
+  static const char *subOptionStrings[] = {
     "-rate", "-frequency", "-channels", "-encoding", "-format",
     "-progress", NULL
   };
@@ -1343,10 +1344,10 @@ convertCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 int
-reverseCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+reverseCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   int arg, startpos = 0, endpos = -1, i, j, c;
-  static CONST84 char *subOptionStrings[] = {
+  static const char *subOptionStrings[] = {
     "-start", "-end", "-progress", NULL
   };
   enum subOptions {
@@ -1443,7 +1444,7 @@ reverseCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 int
-sampleCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+sampleCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   int i, n, val;
   double fval;
@@ -1516,7 +1517,7 @@ sampleCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
     }
     for (n = 3; n < 3 + s->nchannels; n++, i++) {
       char *str;
-      int len;
+      Tcl_Size len;
 
       if (n >= objc) break;
       str = Tcl_GetStringFromObj(objv[n], &len);
@@ -1594,7 +1595,7 @@ sampleCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 int
-swapCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+swapCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   Sound *t;
   char *string;
@@ -1649,7 +1650,7 @@ swapCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 int
-byteswapCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+byteswapCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   /*
   float *block = (float *) ckalloc(1000000);
@@ -1695,7 +1696,7 @@ byteswapCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 
 /* Function to add flipBits command, not updated for 2.0 !*/
 int
-flipBitsCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+flipBitsCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   /*
   int i;
@@ -1756,7 +1757,7 @@ flipBitsCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 #include <obj.h>
 
 int
-fromCSLUshWaveCmd(Sound *s, Tcl_Interp *interp, int objc,Tcl_Obj *CONST objv[])
+fromCSLUshWaveCmd(Sound *s, Tcl_Interp *interp, int objc,Tcl_Obj *const objv[])
 {
   Wave *w;
   char *handle;
@@ -1801,7 +1802,7 @@ fromCSLUshWaveCmd(Sound *s, Tcl_Interp *interp, int objc,Tcl_Obj *CONST objv[])
 }
 
 int
-toCSLUshWaveCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+toCSLUshWaveCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   Wave *w;
   float attr[WAVE_ATTRIBUTES];

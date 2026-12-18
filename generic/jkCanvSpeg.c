@@ -38,11 +38,11 @@
 
 #ifndef Solaris
 #  ifndef TkPutImage
-EXTERN void TkPutImage _ANSI_ARGS_((unsigned long *colors,
+EXTERN void TkPutImage (unsigned long *colors,
 				    int ncolors, Display* display, Drawable d,
 				    GC gc, XImage* image, int src_x, int src_y,
 				    int dest_x, int dest_y, unsigned int width,
-				    unsigned int height));
+				    unsigned int height);
 #  endif
 #endif
 
@@ -89,7 +89,7 @@ typedef struct SpectrogramItem  {
 float xfft[NMAX];
 
 static int ParseColorMap(ClientData clientData, Tcl_Interp *interp,
-			 Tk_Window tkwin, CONST84 char *value, char *recordPtr,
+			 Tk_Window tkwin, const char *value, char *recordPtr,
 			 int offset);
 
 static char *PrintColorMap(ClientData clientData, Tk_Window tkwin,
@@ -131,72 +131,72 @@ typedef enum {
 static Tk_ConfigSpec configSpecs[] = {
 
   {TK_CONFIG_ANCHOR, "-anchor", (char *) NULL, (char *) NULL,
-   "nw", Tk_Offset(SpectrogramItem, anchor), TK_CONFIG_DONT_SET_DEFAULT},
+   "nw", offsetof(SpectrogramItem, anchor), TK_CONFIG_DONT_SET_DEFAULT},
   
   {TK_CONFIG_CUSTOM, "-tags", (char *) NULL, (char *) NULL,
    (char *) NULL, 0, TK_CONFIG_NULL_OK, &spegTagsOption},
   
   {TK_CONFIG_STRING, "-sound", (char *) NULL, (char *) NULL,
-   "", Tk_Offset(SpectrogramItem, newSoundName), TK_CONFIG_NULL_OK},
+   "", offsetof(SpectrogramItem, newSoundName), TK_CONFIG_NULL_OK},
   
   {TK_CONFIG_INT, "-height", (char *) NULL, (char *) NULL,
-   "128", Tk_Offset(SpectrogramItem, height), 0},
+   "128", offsetof(SpectrogramItem, height), 0},
   
   {TK_CONFIG_INT, "-width", (char *) NULL, (char *) NULL,
-   "378", Tk_Offset(SpectrogramItem, width), 0},
+   "378", offsetof(SpectrogramItem, width), 0},
   
   {TK_CONFIG_INT, "-fftlength", (char *) NULL, (char *) NULL,
-   "256", Tk_Offset(SpectrogramItem, si.fftlen), 0},
+   "256", offsetof(SpectrogramItem, si.fftlen), 0},
   
   {TK_CONFIG_INT, "-winlength", (char *) NULL, (char *) NULL,
-   "128", Tk_Offset(SpectrogramItem, si.winlen), 0},
+   "128", offsetof(SpectrogramItem, si.winlen), 0},
   
   {TK_CONFIG_DOUBLE, "-preemphasisfactor", (char *) NULL, (char *) NULL,
-   "0.97", Tk_Offset(SpectrogramItem, preemph), 0},
+   "0.97", offsetof(SpectrogramItem, preemph), 0},
   
   {TK_CONFIG_DOUBLE, "-pixelspersecond", "pps", (char *) NULL,
-   "250.0", Tk_Offset(SpectrogramItem, si.pixpsec), 0},
+   "250.0", offsetof(SpectrogramItem, si.pixpsec), 0},
   
   {TK_CONFIG_INT, "-start", (char *) NULL, (char *) NULL,
-   "0", Tk_Offset(SpectrogramItem, startSmp), 0},
+   "0", offsetof(SpectrogramItem, startSmp), 0},
   
   {TK_CONFIG_INT, "-end", (char *) NULL, (char *) NULL,
-   "-1", Tk_Offset(SpectrogramItem, endSmp), 0},
+   "-1", offsetof(SpectrogramItem, endSmp), 0},
   
   {TK_CONFIG_DOUBLE, "-brightness", (char *) NULL, (char *) NULL,
-   "0.0", Tk_Offset(SpectrogramItem, bright), 0},
+   "0.0", offsetof(SpectrogramItem, bright), 0},
 
   {TK_CONFIG_DOUBLE, "-contrast", (char *) NULL, (char *) NULL,
-   "0.0", Tk_Offset(SpectrogramItem, contrast), 0},
+   "0.0", offsetof(SpectrogramItem, contrast), 0},
 
   {TK_CONFIG_DOUBLE, "-topfrequency", (char *) NULL, (char *) NULL,
-   "0.0", Tk_Offset(SpectrogramItem, topFrequency), 0},
+   "0.0", offsetof(SpectrogramItem, topFrequency), 0},
   
   {TK_CONFIG_DOUBLE, "-gridtspacing", (char *) NULL, (char *) NULL,
-   "0.0", Tk_Offset(SpectrogramItem, si.gridTspacing), 0},
+   "0.0", offsetof(SpectrogramItem, si.gridTspacing), 0},
 
   {TK_CONFIG_INT, "-gridfspacing", (char *) NULL, (char *) NULL,
-   "0", Tk_Offset(SpectrogramItem, si.gridFspacing), 0},
+   "0", offsetof(SpectrogramItem, si.gridFspacing), 0},
   
   {TK_CONFIG_STRING, "-channel", (char *) NULL, (char *) NULL,
-   "-1", Tk_Offset(SpectrogramItem, channelstr), TK_CONFIG_NULL_OK},
+   "-1", offsetof(SpectrogramItem, channelstr), TK_CONFIG_NULL_OK},
 
   {TK_CONFIG_CUSTOM, "-colormap", (char *) NULL, (char *) NULL,
-   "", Tk_Offset(SpectrogramItem, si.xcolor), TK_CONFIG_NULL_OK,
+   "", offsetof(SpectrogramItem, si.xcolor), TK_CONFIG_NULL_OK,
    &colorMapOption},
 
   {TK_CONFIG_STRING, "-progress", (char *) NULL, (char *) NULL,
-   "", Tk_Offset(SpectrogramItem, progressCmd), TK_CONFIG_NULL_OK},
+   "", offsetof(SpectrogramItem, progressCmd), TK_CONFIG_NULL_OK},
 
   {TK_CONFIG_COLOR, "-gridcolor", (char *) NULL, (char *) NULL,
-   "red", Tk_Offset(SpectrogramItem, si.gridcolor), TK_CONFIG_NULL_OK},
+   "red", offsetof(SpectrogramItem, si.gridcolor), TK_CONFIG_NULL_OK},
 
   {TK_CONFIG_STRING, "-windowtype", (char *) NULL, (char *) NULL,
-   SNACK_DEFAULT_SPEGWINTYPE_NAME, Tk_Offset(SpectrogramItem, windowTypeStr),
+   SNACK_DEFAULT_SPEGWINTYPE_NAME, offsetof(SpectrogramItem, windowTypeStr),
    0},
 
   {TK_CONFIG_INT, "-debug", (char *) NULL, (char *) NULL,
-   "0", Tk_Offset(SpectrogramItem, si.debug), 0},
+   "0", offsetof(SpectrogramItem, si.debug), 0},
   
   {TK_CONFIG_END, (char *) NULL, (char *) NULL, (char *) NULL,
    (char *) NULL, 0, 0}
@@ -578,7 +578,7 @@ ConfigureSpectrogram(Tcl_Interp *interp, Tk_Canvas canvas, Tk_Item *itemPtr,
   /*  if (spegPtr->si.computing) return TCL_OK;*/
 
   if (Tk_ConfigureWidget(interp, tkwin, configSpecs, argc,
-			 (CONST84 char **)argv, 
+			 (const char **)argv, 
 			 (char *) spegPtr, flags) != TCL_OK) return TCL_ERROR;
 
   if (spegPtr->si.debug > 1) Snack_WriteLog("  Enter ConfigureSpeg\n");
@@ -1705,11 +1705,12 @@ DrawSpeg(SnackItemInfo *siPtr, Display* disp, GC gc, int width, int height,
 
 static int
 ParseColorMap(ClientData clientData, Tcl_Interp *interp, Tk_Window tkwin,
-	      CONST84 char *value, char *recordPtr, int offset)
+	      const char *value, char *recordPtr, int offset)
 {
   SpectrogramItem *spegPtr = (SpectrogramItem *) recordPtr;
-  int argc, i;
-  CONST84 char **argv = NULL;
+  Tcl_Size argc;
+  int i;
+  const char **argv = NULL;
 
   if (Tcl_SplitList(interp, value, &argc, &argv) != TCL_OK) {
     Tcl_ResetResult(interp);

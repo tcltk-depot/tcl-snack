@@ -28,7 +28,7 @@
 #include "snack.h"
 
 extern int Get_f0(Sound *s, Tcl_Interp *interp, int objc,
-                  Tcl_Obj *CONST objv[]);
+                  Tcl_Obj *const objv[]);
 
 /* ********************************************************************* */
 /*                LES PARAMETRES GLOBAUX DU DETECTEUR                    */
@@ -823,7 +823,7 @@ if (moy) for (i=0; i<longueur; Signal[i++] -= (short) moy);
 /* ********************************************************************** */
 
 int
-pitchCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+pitchCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   int longueur, nb_trames, nb_trames_alloc, To_Moyen;
   int *Hammer;
@@ -832,7 +832,7 @@ pitchCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
   short minnrj, maxnrj, minfo, maxfo, mindpz, maxdpz;
   int arg, startpos = 0, endpos = -1, result, start;
   Tcl_Obj *list;
-  static CONST84 char *subOptionStrings[] = {
+  static const char *subOptionStrings[] = {
     "-start", "-end", "-maxpitch", "-minpitch", "-progress",
     "-framelength", "-method", "-windowlength", NULL
   };

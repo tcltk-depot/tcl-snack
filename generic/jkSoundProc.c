@@ -189,7 +189,7 @@ extern void Snack_PowerSpectrum(float *z);
 
 int
 dBPowerSpectrumCmd(Sound *s, Tcl_Interp *interp, int objc,
-		   Tcl_Obj *CONST objv[])
+		   Tcl_Obj *const objv[])
 {
   double dpreemph = 0.0;
   float preemph = 0.0;
@@ -199,7 +199,7 @@ dBPowerSpectrumCmd(Sound *s, Tcl_Interp *interp, int objc,
   Tcl_Obj *list;
   SnackLinkedFileInfo info;
   SnackWindowType wintype = SNACK_DEFAULT_DBPWINTYPE;
-  static CONST84 char *subOptionStrings[] = {
+  static const char *subOptionStrings[] = {
     "-start", "-end", "-channel", "-fftlength", "-winlength", "-windowlength",
     "-preemphasisfactor", "-skip", "-windowtype", "-analysistype",
     "-lpcorder", NULL
@@ -284,7 +284,7 @@ dBPowerSpectrumCmd(Sound *s, Tcl_Interp *interp, int objc,
       }
     case ANATYPE:
       {
-	int len;
+	Tcl_Size len;
  	char *str = Tcl_GetStringFromObj(objv[arg+1], &len);
 	
 	if (strncasecmp(str, "lpc", len) == 0) {
@@ -637,7 +637,7 @@ void PreEmphase(float *sig, float presample, int len, float preemph) {
 
 int
 powerSpectrumCmd(Sound *s, Tcl_Interp *interp, int objc,
-		   Tcl_Obj *CONST objv[])
+		   Tcl_Obj *const objv[])
 {
   double dpreemph = 0.0;
   float preemph = 0.0;
@@ -647,7 +647,7 @@ powerSpectrumCmd(Sound *s, Tcl_Interp *interp, int objc,
   Tcl_Obj *list;
   SnackLinkedFileInfo info;
   SnackWindowType wintype = SNACK_DEFAULT_DBPWINTYPE;
-  static CONST84 char *subOptionStrings[] = {
+  static const char *subOptionStrings[] = {
     "-start", "-end", "-channel", "-fftlength", "-winlength", "-windowlength",
     "-preemphasisfactor", "-skip", "-windowtype", "-analysistype",
     "-lpcorder", NULL
@@ -732,7 +732,7 @@ powerSpectrumCmd(Sound *s, Tcl_Interp *interp, int objc,
       }
     case ANATYPE:
       {
-	int len;
+	Tcl_Size len;
  	char *str = Tcl_GetStringFromObj(objv[arg+1], &len);
 	
 	if (strncasecmp(str, "lpc", len) == 0) {
@@ -934,7 +934,7 @@ powerSpectrumCmd(Sound *s, Tcl_Interp *interp, int objc,
 #define SNACK_DEFAULT_POWERWINTYPE SNACK_WIN_HAMMING
 
 int
-powerCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+powerCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   double dpreemph = 0.0, dscale = 1.0, dframelen = -1.0;
   float preemph = 0.0, scale = 1.0;
@@ -945,7 +945,7 @@ powerCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
   Tcl_Obj *list;
   SnackLinkedFileInfo info;
   SnackWindowType wintype = SNACK_DEFAULT_POWERWINTYPE;
-  static CONST84 char *subOptionStrings[] = {
+  static const char *subOptionStrings[] = {
     "-start", "-end", "-channel", "-framelength", "-windowlength",
     "-windowtype", "-preemphasisfactor", "-scale", "-progress", NULL
   };
@@ -1254,7 +1254,7 @@ obsv(Sound *s, int nStatCoeffs, float *v, int t, int nReg)
 
 int
 speaturesCmd(Sound *s, Tcl_Interp *interp, int objc,
-	     Tcl_Obj *CONST objv[])
+	     Tcl_Obj *const objv[])
 {
   double tmpdouble = 0.0, dframelen = 0.01;
   float preemph = 0.97f, lowcut = 0.0f, highcut = (float) (s->samprate / 2.0);
@@ -1266,7 +1266,7 @@ speaturesCmd(Sound *s, Tcl_Interp *interp, int objc,
   int startpos = 0, endpos = -1, framelen;
   SnackLinkedFileInfo info;
   SnackWindowType wintype = SNACK_DEFAULT_DBPWINTYPE;
-  static CONST84 char *subOptionStrings[] = {
+  static const char *subOptionStrings[] = {
     "-start", "-end", "-channel", "-framelength", "-windowlength",
     "-preemphasisfactor", "-windowtype",
     "-nchannels", "-ncoeff", "-cepstrallifter", "-energy", "-zeromean",
@@ -1706,10 +1706,10 @@ searchZX(Sound *s, int pos)
 }
 
 int
-stretchCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+stretchCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   int i, ind, last, start, arg, segOnly = 0;
-  static CONST84 char *subOptionStrings[] = {
+  static const char *subOptionStrings[] = {
     "-segments", NULL
   };
   enum subOptions {
@@ -1839,19 +1839,19 @@ stretchCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 int
-joinCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+joinCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   return TCL_OK;
 }
 
 int
-ocCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+ocCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   return TCL_OK;
 }
 
 int
-fitCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+fitCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   return TCL_OK;
 }
@@ -1864,12 +1864,12 @@ float futdat[512+10];
 float smerg[512+10];
 
 int
-inaCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+inaCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   float a1[32],a2[32],mn[32];
   int i,j,noli,nofpts=512,shobeg=2,nosing;
   int start;
-  int plLen = 0;
+  Tcl_Size plLen = 0;
   Tcl_Obj** plElems;
   Tcl_Obj *list, *listInv, *listFlow;
 
@@ -1965,7 +1965,7 @@ Tcl_HashTable *arHashTable;
 
 int
 Snack_arCmd(ClientData cdata, Tcl_Interp *interp, int objc,
-		Tcl_Obj *CONST objv[])
+		Tcl_Obj *const objv[])
 {
   return TCL_OK;
 }
@@ -1976,7 +1976,7 @@ Snack_arDeleteCmd(ClientData clientData)
 }
 
 int
-vpCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+vpCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   return TCL_OK;
 }
@@ -1985,7 +1985,7 @@ Tcl_HashTable *hsetHashTable;
 
 int
 Snack_HSetCmd(ClientData cdata, Tcl_Interp *interp, int objc,
-		Tcl_Obj *CONST objv[])
+		Tcl_Obj *const objv[])
 {
 
   return TCL_OK;
@@ -1997,19 +1997,19 @@ Snack_HSetDeleteCmd(ClientData clientData)
 }
 
 int
-alCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+alCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   return TCL_OK;
 }
 
 int
-isynCmd(ClientData cdata, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+isynCmd(ClientData cdata, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   return TCL_OK;
 }
 
 int
-osynCmd(ClientData cdata, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+osynCmd(ClientData cdata, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   return TCL_OK;
 }

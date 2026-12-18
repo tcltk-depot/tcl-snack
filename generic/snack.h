@@ -21,17 +21,29 @@
 
 #include "tcl.h"
 
+/* Check, if Tcl version supports Tcl_Size,
+   which was introduced in Tcl 8.7 and 9.
+*/
+#ifndef TCL_SIZE_MAX
+    #include <limits.h>
+    #define TCL_SIZE_MAX INT_MAX
+
+    #ifndef Tcl_Size
+        typedef int Tcl_Size;
+    #endif
+
+    #define TCL_SIZE_MODIFIER ""
+    #define Tcl_GetSizeIntFromObj Tcl_GetIntFromObj
+    #define Tcl_NewSizeIntObj     Tcl_NewIntObj
+#endif
+
 #ifdef BUILD_snack
 # undef TCL_STORAGE_CLASS
 # define TCL_STORAGE_CLASS DLLEXPORT
-#endif
-
-#ifndef CONST84
-#   define CONST84
 #endif
 
 #include "jkSound.h"
 #include "jkAudIO.h"
 
 #define SNACK_VERSION     "2.2"
-#define SNACK_PATCH_LEVEL "2.2.11"
+#define SNACK_PATCH_LEVEL "2.2.12"

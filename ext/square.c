@@ -43,7 +43,7 @@ DllMain(HINSTANCE hInst, DWORD reason, LPVOID reserved)
 #endif
 
 int
-Square(ClientData cdata, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+Square(ClientData cdata, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   Sound *sound;
   int i;
@@ -81,13 +81,13 @@ Square(ClientData cdata, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 EXPORT(int, Square_Init)(Tcl_Interp *interp)
 {
 #ifdef USE_TCL_STUBS
-  if (Tcl_InitStubs(interp, "8", 0) == NULL) {
+  if (Tcl_InitStubs(interp, "8-", 0) == NULL) {
     return TCL_ERROR;
   }
 #endif
 
 #ifdef USE_TK_STUBS
-    if (Tk_InitStubs(interp, "8", 0) == NULL) {
+    if (Tk_InitStubs(interp, "8-", 0) == NULL) {
       return TCL_ERROR;
     }
 #endif

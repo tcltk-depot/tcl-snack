@@ -476,7 +476,7 @@ SnackMixerGetInputJack(char *buf, int n)
 }
 
 int
-SnackMixerSetInputJack(Tcl_Interp *interp, char *jack, CONST84 char *status)
+SnackMixerSetInputJack(Tcl_Interp *interp, char *jack, const char *status)
 {/*
   char *jackLabels[SOUND_MIXER_NRDEVICES] = SOUND_DEVICE_LABELS;
   int i, recSrc = 0, currSrc;
@@ -523,13 +523,13 @@ SnackMixerSetOutputJack(char *jack, char *status)
 static int dontTrace = 0;
 
 static char *
-JackVarProc(ClientData clientData, Tcl_Interp *interp, CONST84 char *name1,
-	    CONST84 char *name2, int flags)
+JackVarProc(ClientData clientData, Tcl_Interp *interp, const char *name1,
+	    const char *name2, int flags)
 {/*
   MixerLink *mixLink = (MixerLink *) clientData;
   char *jackLabels[SOUND_MIXER_NRDEVICES] = SOUND_DEVICE_LABELS;
   int i, recSrc = 0, status = 0;
-  CONST84 char *stringValue;
+  const char *stringValue;
   Tcl_Obj *obj, *var;
 
   if (dontTrace) return (char *) NULL;
@@ -589,7 +589,7 @@ SnackMixerLinkJacks(Tcl_Interp *interp, char *jack, Tcl_Obj *var)
 {/*
   char *jackLabels[SOUND_MIXER_NRDEVICES] = SOUND_DEVICE_LABELS;
   int i, recSrc = 0, status;
-  CONST84 char *value;
+  const char *value;
 
   ioctl(mfd, SOUND_MIXER_READ_RECSRC, &recSrc);
 
@@ -701,11 +701,11 @@ SnackMixerSetVolume(char *line, int channel, int volume)
 }
 
 static char *
-VolumeVarProc(ClientData clientData, Tcl_Interp *interp, CONST84 char *name1,
-	      CONST84 char *name2, int flags)
+VolumeVarProc(ClientData clientData, Tcl_Interp *interp, const char *name1,
+	      const char *name2, int flags)
 {/*
   MixerLink *mixLink = (MixerLink *) clientData;
-  CONST84 char *stringValue;
+  const char *stringValue;
   
   if (flags & TCL_TRACE_UNSETS) {
     if ((flags & TCL_TRACE_DESTROYED) && !(flags & TCL_INTERP_DESTROYED)) {
@@ -733,11 +733,11 @@ VolumeVarProc(ClientData clientData, Tcl_Interp *interp, CONST84 char *name1,
 
 void
 SnackMixerLinkVolume(Tcl_Interp *interp, char *line, int n,
-		     Tcl_Obj *CONST objv[])
+		     Tcl_Obj *const objv[])
 {/*
   char *mixLabels[SOUND_MIXER_NRDEVICES] = SOUND_DEVICE_LABELS;
   int i, j, channel;
-  CONST84 char *value;
+  const char *value;
   char tmp[VOLBUFSIZE];
 
   for (i = 0; i < SOUND_MIXER_NRDEVICES; i++) {

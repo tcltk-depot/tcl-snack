@@ -109,70 +109,70 @@ typedef enum {
 static Tk_ConfigSpec configSpecs[] = {
 
   {TK_CONFIG_ANCHOR, "-anchor", (char *) NULL, (char *) NULL,
-   "nw", Tk_Offset(SectionItem, anchor), TK_CONFIG_DONT_SET_DEFAULT},
+   "nw", offsetof(SectionItem, anchor), TK_CONFIG_DONT_SET_DEFAULT},
 
   {TK_CONFIG_CUSTOM, "-tags", (char *) NULL, (char *) NULL,
    (char *) NULL, 0, TK_CONFIG_NULL_OK, &sectTagsOption},
   
   {TK_CONFIG_STRING, "-sound", (char *) NULL, (char *) NULL,
-   "", Tk_Offset(SectionItem, newSoundName), TK_CONFIG_NULL_OK},
+   "", offsetof(SectionItem, newSoundName), TK_CONFIG_NULL_OK},
   
   {TK_CONFIG_INT, "-height", (char *) NULL, (char *) NULL,
-   "256", Tk_Offset(SectionItem, height), 0},
+   "256", offsetof(SectionItem, height), 0},
   
   {TK_CONFIG_PIXELS, "-width", (char *) NULL, (char *) NULL,
-   "256", Tk_Offset(SectionItem, width), 0},
+   "256", offsetof(SectionItem, width), 0},
   
   {TK_CONFIG_INT, "-fftlength", (char *) NULL, (char *) NULL,
-   "512", Tk_Offset(SectionItem, si.fftlen), 0},
+   "512", offsetof(SectionItem, si.fftlen), 0},
   
   {TK_CONFIG_INT, "-winlength", (char *) NULL, (char *) NULL,
-   "256", Tk_Offset(SectionItem, si.winlen), 0},
+   "256", offsetof(SectionItem, si.winlen), 0},
   
   {TK_CONFIG_DOUBLE, "-preemphasisfactor", (char *) NULL, (char *) NULL,
-   "0.0", Tk_Offset(SectionItem, preemph), 0},
+   "0.0", offsetof(SectionItem, preemph), 0},
   
   {TK_CONFIG_INT, "-start", (char *) NULL, (char *) NULL,
-   "0", Tk_Offset(SectionItem, startSmp), 0},
+   "0", offsetof(SectionItem, startSmp), 0},
   
   {TK_CONFIG_INT, "-end", (char *) NULL, (char *) NULL,
-   "-1", Tk_Offset(SectionItem, endSmp), 0},
+   "-1", offsetof(SectionItem, endSmp), 0},
   
   {TK_CONFIG_COLOR, "-fill", (char *) NULL, (char *) NULL,
-   "black", Tk_Offset(SectionItem, fg), TK_CONFIG_NULL_OK},
+   "black", offsetof(SectionItem, fg), TK_CONFIG_NULL_OK},
   
   {TK_CONFIG_BITMAP, "-stipple", (char *) NULL, (char *) NULL,
-   (char *) NULL, Tk_Offset(SectionItem, fillStipple), TK_CONFIG_NULL_OK},
+   (char *) NULL, offsetof(SectionItem, fillStipple), TK_CONFIG_NULL_OK},
 
   {TK_CONFIG_BOOLEAN, "-frame", (char *) NULL, (char *) NULL,
-   "no", Tk_Offset(SectionItem, frame), TK_CONFIG_NULL_OK},
+   "no", offsetof(SectionItem, frame), TK_CONFIG_NULL_OK},
 
   {TK_CONFIG_DOUBLE, "-topfrequency", (char *) NULL, (char *) NULL,
-   "0.0", Tk_Offset(SectionItem, topFrequency), 0},
+   "0.0", offsetof(SectionItem, topFrequency), 0},
   
   {TK_CONFIG_STRING, "-channel", (char *) NULL, (char *) NULL,
-   "-1", Tk_Offset(SectionItem, channelstr), TK_CONFIG_NULL_OK},
+   "-1", offsetof(SectionItem, channelstr), TK_CONFIG_NULL_OK},
   
   {TK_CONFIG_DOUBLE, "-maxvalue", (char *) NULL, (char *) NULL,
-   "0.0", Tk_Offset(SectionItem, maxValue), 0},
+   "0.0", offsetof(SectionItem, maxValue), 0},
 
   {TK_CONFIG_DOUBLE, "-minvalue", (char *) NULL, (char *) NULL,
-   "-80.0", Tk_Offset(SectionItem, minValue), 0},
+   "-80.0", offsetof(SectionItem, minValue), 0},
 
   {TK_CONFIG_INT, "-skip", (char *) NULL, (char *) NULL,
-   "-1", Tk_Offset(SectionItem, si.skip), 0},
+   "-1", offsetof(SectionItem, si.skip), 0},
 
   {TK_CONFIG_STRING, "-windowtype", (char *) NULL, (char *) NULL,
-   SNACK_DEFAULT_SECTWINTYPE_NAME, Tk_Offset(SectionItem, windowTypeStr), 0},
+   SNACK_DEFAULT_SECTWINTYPE_NAME, offsetof(SectionItem, windowTypeStr), 0},
 
   {TK_CONFIG_STRING, "-analysistype", (char *) NULL, (char *) NULL,
-   "fft", Tk_Offset(SectionItem, analysisTypeStr), 0},
+   "fft", offsetof(SectionItem, analysisTypeStr), 0},
 
   {TK_CONFIG_INT, "-lpcorder", (char *) NULL, (char *) NULL,
-   SNACK_DEFAULT_LPC_ORDER, Tk_Offset(SectionItem, lpcOrder), 0},
+   SNACK_DEFAULT_LPC_ORDER, offsetof(SectionItem, lpcOrder), 0},
 
   {TK_CONFIG_INT, "-debug", (char *) NULL, (char *) NULL,
-   "0", Tk_Offset(SectionItem, debug), 0},
+   "0", offsetof(SectionItem, debug), 0},
 
   {TK_CONFIG_END, (char *) NULL, (char *) NULL, (char *) NULL,
    (char *) NULL, 0, 0}
@@ -744,7 +744,7 @@ ConfigureSection(Tcl_Interp *interp, Tk_Canvas canvas, Tk_Item *itemPtr,
   if (argc == 0) return TCL_OK;
 
   if (Tk_ConfigureWidget(interp, tkwin, configSpecs, argc,
-			 (CONST84 char **)argv,
+			 (const char **)argv,
 			 (char *) sectPtr, flags) != TCL_OK) return TCL_ERROR;
 
   if (sectPtr->debug) Snack_WriteLog("Enter ConfigureSection\n");

@@ -26,10 +26,6 @@
 extern "C" {
 #endif
 
-#ifndef CONST84
-#   define CONST84
-#endif
-
 #ifdef HPUX
 #  include <Alib.h>
 #endif
@@ -249,7 +245,7 @@ extern void SnackMixerGetInputJackLabels(char *buf, int n);
 extern void SnackMixerGetOutputJackLabels(char *buf, int n);
 extern void SnackMixerGetInputJack(char *buf, int n);
 extern int  SnackMixerSetInputJack(Tcl_Interp *interp, char *jack,
-				   CONST84 char *status);
+				   const char *status);
 extern void SnackMixerGetOutputJack(char *buf, int n);
 extern void SnackMixerSetOutputJack(char *jack, char *status);
 extern void SnackMixerGetChannelLabels(char *mixer, char *buf, int n);
@@ -258,7 +254,7 @@ extern void SnackMixerSetVolume(char *mixer, int channel, int volume);
 extern void SnackMixerGetLineLabels(char *buf, int n);
 extern void SnackMixerLinkJacks(Tcl_Interp *interp, char *jack, Tcl_Obj *var);
 extern void SnackMixerLinkVolume(Tcl_Interp *interp, char *mixer, int n,
-			Tcl_Obj *CONST objv[]);
+			Tcl_Obj *const objv[]);
 extern void SnackMixerUpdateVars(Tcl_Interp *interp);
 extern int  SnackGetInDevices(char **arr, int n);
 extern int  SnackGetOutDevices(char **arr, int n);
@@ -295,7 +291,7 @@ typedef struct MixerLink {
   char *mixer;
   char *mixerVar;
   char *jack;
-  CONST84 char *jackVar;
+  const char *jackVar;
   int channel;
 } MixerLink;
 

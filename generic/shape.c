@@ -51,7 +51,7 @@ static void SetShortSample(Sound *s, long i, int c, short val) {
 /* --------------------------------------------------------------------- */
 
 int shapeCmd(Sound *s, Tcl_Interp *interp, int objc,
-             Tcl_Obj *CONST objv[])
+             Tcl_Obj *const objv[])
 {
   int arg, width = 0, pps = 0, startpos = 0, endpos = -1, check = 0;
   int byteOrder = SNACK_NATIVE;
@@ -84,7 +84,7 @@ int shapeCmd(Sound *s, Tcl_Interp *interp, int objc,
   if (shp) {
 
     /* Store shape into sound */
-    static CONST84 char *subOptionStrings[] = {
+    static const char *subOptionStrings[] = {
       "-start", "-end", "-pixelspersecond", "-format", "-encoding", "-check",
       NULL
     };
@@ -140,7 +140,7 @@ int shapeCmd(Sound *s, Tcl_Interp *interp, int objc,
   } else {
 
     /* Return shape as binary data */
-    static CONST84 char *subOptionStrings[] = {
+    static const char *subOptionStrings[] = {
       "-start", "-end", "-width", "-pixelspersecond",
       "-shape", "-byteorder", NULL
     };
@@ -182,7 +182,7 @@ int shapeCmd(Sound *s, Tcl_Interp *interp, int objc,
         }
       case SHAPE:
         {
-          int nchar = 0;
+          Tcl_Size nchar = 0;
           char *str = Tcl_GetStringFromObj(objv[arg+1], &nchar);
           if (nchar > 0 && (preshp = Snack_GetSound(interp, str)) == NULL) {
             return TCL_ERROR;
@@ -191,7 +191,7 @@ int shapeCmd(Sound *s, Tcl_Interp *interp, int objc,
         }
       case BYTEORDER:
         {
-          int length;
+          Tcl_Size length;
           char *str = Tcl_GetStringFromObj(objv[arg+1], &length);
           
           if (strncasecmp(str, "littleEndian", length) == 0) {
@@ -362,7 +362,7 @@ int shapeCmd(Sound *s, Tcl_Interp *interp, int objc,
 /* --------------------------------------------------------------------- */
 
 int dataSamplesCmd(Sound *s, Tcl_Interp *interp, int objc,
-		   Tcl_Obj *CONST objv[])
+		   Tcl_Obj *const objv[])
 {
   int arg, startpos = 0, endpos = -1;
   int byteOrder = SNACK_NATIVE;
@@ -372,7 +372,7 @@ int dataSamplesCmd(Sound *s, Tcl_Interp *interp, int objc,
 
   /* Get options */
   for (arg = 2; arg < objc; arg += 2) {
-    static CONST84 char *subOptionStrings[] = {
+    static const char *subOptionStrings[] = {
       "-start", "-end", "-byteorder",  NULL
     };
     enum subOptions {
@@ -399,7 +399,7 @@ int dataSamplesCmd(Sound *s, Tcl_Interp *interp, int objc,
       }
     case BYTEORDER:
       {
-        int length;
+        Tcl_Size length;
         char *str = Tcl_GetStringFromObj(objv[arg+1], &length);
 
         if (strncasecmp(str, "littleEndian", length) == 0) {

@@ -523,7 +523,7 @@ ReadSound(readSamplesProc *readProc, Sound *s, Tcl_Interp *interp,
 	tot = 0;
       }
     } else {
-      int length = 0;
+      Tcl_Size length = 0;
       unsigned char *ptr = NULL;
       if (useOldObjAPI) {
 	ptr = (unsigned char *) obj->bytes;
@@ -1322,7 +1322,7 @@ GetRawHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
       s->length = (obj->length  - s->skipBytes) / (s->sampsize * s->nchannels);
     } else {
 #ifdef TCL_81_API
-      int length = 0;
+      Tcl_Size length = 0;
       
       Tcl_GetByteArrayFromObj(obj, &length);
       s->length = (length - s->skipBytes) / (s->sampsize * s->nchannels);
@@ -1336,7 +1336,7 @@ GetRawHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
 
 static int
 PutRawHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
-	     int objc, Tcl_Obj *CONST objv[], int len)
+	     int objc, Tcl_Obj *const objv[], int len)
 {
   s->headSize = 0;
   
@@ -1400,7 +1400,7 @@ GetSmpHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
       s->length = (obj->length - NIST_HEADERSIZE) / (s->sampsize * s->nchannels);
     } else {
 #ifdef TCL_81_API
-      int length = 0;
+      Tcl_Size length = 0;
       
       Tcl_GetByteArrayFromObj(obj, &length);
       s->length = (length - NIST_HEADERSIZE) / (s->sampsize * s->nchannels);
@@ -1423,7 +1423,7 @@ GetSmpHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
 
 static int
 PutSmpHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
-	     int objc, Tcl_Obj *CONST objv[], int len)
+	     int objc, Tcl_Obj *const objv[], int len)
 {
   int i = 0;
   char buf[HEADBUF];
@@ -1548,7 +1548,7 @@ GetSdHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
       s->length = obj->length / s->sampsize + s->loadOffset;
     } else {
 #ifdef TCL_81_API
-      int length = 0;
+      Tcl_Size length = 0;
       
       Tcl_GetByteArrayFromObj(obj, &length);
       s->length = length / s->sampsize + s->loadOffset;
@@ -1564,10 +1564,10 @@ GetSdHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
 
 static int
 ConfigSdHeader(Sound *s, Tcl_Interp *interp, int objc,
-                Tcl_Obj *CONST objv[])
+                Tcl_Obj *const objv[])
 {
   int index;
-  static CONST84 char *optionStrings[] = {
+  static const char *optionStrings[] = {
     "-start_time", NULL
   };
   enum options {
@@ -1695,7 +1695,7 @@ GetAuHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
       nsamp = (obj->length - hlen) / (s->sampsize * s->nchannels);
     } else {
 #ifdef TCL_81_API
-      int length = 0;
+      Tcl_Size length = 0;
       
       Tcl_GetByteArrayFromObj(obj, &length);
       nsamp = (length - hlen) / (s->sampsize * s->nchannels);
@@ -1714,7 +1714,7 @@ GetAuHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
 
 static int
 PutAuHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
-	    int objc, Tcl_Obj *CONST objv[], int len)
+	    int objc, Tcl_Obj *const objv[], int len)
 {
   int fmt = 0;
   char buf[HEADBUF];
@@ -1916,7 +1916,7 @@ GetWavHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
       nsampfile = (obj->length - s->headSize) / (s->sampsize * s->nchannels);
     } else {
 #ifdef TCL_81_API
-      int length = 0;
+      Tcl_Size length = 0;
       
       Tcl_GetByteArrayFromObj(obj, &length);
       nsampfile = (length - s->headSize) / (s->sampsize * s->nchannels);
@@ -1960,7 +1960,7 @@ GetWavHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
 
 static int
 PutWavHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
-	     int objc, Tcl_Obj *CONST objv[], int len)
+	     int objc, Tcl_Obj *const objv[], int len)
 {
   char buf[HEADBUF];
 
@@ -2167,7 +2167,7 @@ GetAiffHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
 
 int
 PutAiffHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
-	      int objc, Tcl_Obj *CONST objv[], int len)
+	      int objc, Tcl_Obj *const objv[], int len)
 {
   char buf[HEADBUF];
 
@@ -2331,7 +2331,7 @@ GetCslHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
       nsampfile = (obj->length - s->headSize) / (s->sampsize * s->nchannels);
     } else {
 #ifdef TCL_81_API
-      int length = 0;
+      Tcl_Size length = 0;
       
       Tcl_GetByteArrayFromObj(obj, &length);
       nsampfile = (length - s->headSize) / (s->sampsize * s->nchannels);
@@ -2352,7 +2352,7 @@ GetCslHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
 
 static int
 PutCslHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
-	     int objc, Tcl_Obj *CONST objv[], int len)
+	     int objc, Tcl_Obj *const objv[], int len)
 {
   char buf[HEADBUF];
 
@@ -2522,7 +2522,7 @@ LoadSound(Sound *s, Tcl_Interp *interp, Tcl_Obj *obj, int startpos,
 
 int
 SaveSound(Sound *s, Tcl_Interp *interp, char *filename, Tcl_Obj *obj,
-	  int objc, Tcl_Obj *CONST objv[], int startpos, int len, char *type)
+	  int objc, Tcl_Obj *const objv[], int startpos, int len, char *type)
 {
   Tcl_Channel ch = NULL;
   Snack_FileFormat *ff;
@@ -2568,11 +2568,11 @@ SaveSound(Sound *s, Tcl_Interp *interp, char *filename, Tcl_Obj *obj,
 }
 
 int
-readCmd(Sound *s, Tcl_Interp *interp, int objc,	Tcl_Obj *CONST objv[])
+readCmd(Sound *s, Tcl_Interp *interp, int objc,	Tcl_Obj *const objv[])
 {
   char *filetype;
   int arg, startpos = 0, endpos = -1;
-  static CONST84 char *subOptionStrings[] = {
+  static const char *subOptionStrings[] = {
     "-rate", "-frequency", "-skiphead", "-byteorder", "-channels",
     "-encoding", "-format", "-start", "-end", "-fileformat",
     "-guessproperties", "-progress", NULL
@@ -2639,7 +2639,7 @@ readCmd(Sound *s, Tcl_Interp *interp, int objc,	Tcl_Obj *CONST objv[])
       }
     case BYTEORDER:
       {
-	int length;
+	Tcl_Size length;
 	char *str = Tcl_GetStringFromObj(objv[arg+1], &length);
 
 	if (strncasecmp(str, "littleEndian", length) == 0) {
@@ -2740,8 +2740,8 @@ readCmd(Sound *s, Tcl_Interp *interp, int objc,	Tcl_Obj *CONST objv[])
 }
 
 void
-Snack_RemoveOptions(int objc, Tcl_Obj *CONST objv[],
-		    CONST84 char **subOptionStrings,
+Snack_RemoveOptions(int objc, Tcl_Obj *const objv[],
+		    const char **subOptionStrings,
 		    int *newobjc, Tcl_Obj **newobjv)
 {
   int arg, n = 0;
@@ -2764,12 +2764,12 @@ Snack_RemoveOptions(int objc, Tcl_Obj *CONST objv[],
 }
 
 int
-writeCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+writeCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   int startpos = 0, endpos = s->length, arg, len, newobjc;
   char *string, *filetype = NULL;
   Tcl_Obj **newobjv = NULL;
-  static CONST84 char *subOptionStrings[] = {
+  static const char *subOptionStrings[] = {
     "-start", "-end", "-fileformat", "-progress", "-byteorder", NULL
   };
   enum subOptions {
@@ -2835,7 +2835,7 @@ writeCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
       }
     case BYTEORDER:
       {
-	int length;
+	Tcl_Size length;
 	char *str = Tcl_GetStringFromObj(objv[arg+1], &length);
 
 	if (strncasecmp(str, "littleEndian", length) == 0) {
@@ -2877,7 +2877,7 @@ writeCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
       OpenLinkedFile(s, &s->linkInfo);
     }
   }
-  if (SaveSound(s, interp, string, NULL, newobjc, (Tcl_Obj **CONST) newobjv,
+  if (SaveSound(s, interp, string, NULL, newobjc, (Tcl_Obj **const) newobjv,
 		startpos, len, filetype) == TCL_ERROR) {
     return TCL_ERROR;
   }
@@ -2894,7 +2894,7 @@ writeCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 } /* writeCmd */
 
 int
-dataCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+dataCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   if (s->storeType != SOUND_IN_MEMORY) {
     Tcl_AppendResult(interp, "data only works with in-memory sounds",
@@ -2905,8 +2905,9 @@ dataCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
   if ((objc % 2) == 0) { /* sound -> variable */
     Tcl_Obj *new = Tcl_NewObj();
     char *filetype = s->fileType;
-    int arg, len, startpos = 0, endpos = s->length;
-    static CONST84 char *subOptionStrings[] = {
+    int arg, startpos = 0, endpos = s->length;
+    Tcl_Size len;
+    static const char *subOptionStrings[] = {
       "-fileformat", "-start", "-end", "-byteorder",
       NULL
     };
@@ -2983,7 +2984,7 @@ dataCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
   } else { /* variable -> sound */
     int arg, startpos = 0, endpos = -1;
     char *filetype;
-    static CONST84 char *subOptionStrings[] = {
+    static const char *subOptionStrings[] = {
       "-rate", "-frequency", "-skiphead", "-byteorder",
       "-channels", "-encoding", "-format", "-start", "-end", "-fileformat",
       "-guessproperties", NULL
@@ -3030,7 +3031,7 @@ dataCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 	}
       case BYTEORDER:
 	{
-	  int length;
+	  Tcl_Size length;
 	  char *str = Tcl_GetStringFromObj(objv[arg+1], &length);
 	      
 	  if (strncasecmp(str, "littleEndian", length) == 0) {
@@ -3153,7 +3154,7 @@ GetHeader(Sound *s, Tcl_Interp *interp, Tcl_Obj *obj)
       memcpy((char *)s->tmpbuf, obj->bytes, len);
     } else {
 #ifdef TCL_81_API
-      int length = 0;
+      Tcl_Size length = 0;
       
       ptr = Tcl_GetByteArrayFromObj(obj, &length);
       len = min(length, buflen);
@@ -3194,7 +3195,7 @@ GetHeader(Sound *s, Tcl_Interp *interp, Tcl_Obj *obj)
 }
 
 int
-PutHeader(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[],
+PutHeader(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[],
 	  int length)
 {
   Snack_FileFormat *ff;
@@ -3214,7 +3215,7 @@ PutHeader(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[],
 int
 GetFileFormat(Tcl_Interp *interp, Tcl_Obj *obj, char **filetype)
 {
-  int length;
+  Tcl_Size length;
   char *str = Tcl_GetStringFromObj(obj, &length);
   Snack_FileFormat *ff;
 

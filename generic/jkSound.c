@@ -31,7 +31,7 @@ extern int wop, rop;
 
 extern int
 ParseSoundCmd(ClientData cdata, Tcl_Interp *interp, int objc,
-	      Tcl_Obj *CONST objv[], char** namep, Sound** sp);
+	      Tcl_Obj *const objv[], char** namep, Sound** sp);
 
 extern int littleEndian;
 
@@ -498,7 +498,8 @@ char *encs[] = { "", "Lin16", "Alaw", "Mulaw", "Lin8offset", "Lin8",
 int
 GetChannels(Tcl_Interp *interp, Tcl_Obj *obj, int *nchannels)
 {
-  int length, val;
+  Tcl_Size length;
+  int val;
   char *str = Tcl_GetStringFromObj(obj, &length);
 
   if (strncasecmp(str, "MONO", length) == 0) {
@@ -525,7 +526,7 @@ GetChannels(Tcl_Interp *interp, Tcl_Obj *obj, int *nchannels)
 int
 GetEncoding(Tcl_Interp *interp, Tcl_Obj *obj, int *encoding, int *sampsize)
 {
-  int length;
+  Tcl_Size length;
   char *str = Tcl_GetStringFromObj(obj, &length);
 
   if (strncasecmp(str, "LIN16", length) == 0) {
@@ -586,7 +587,7 @@ SwapIfLE(Sound *s)
 }
 
 static int
-infoCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+infoCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   Tcl_Obj *objs[8];
 
@@ -609,12 +610,12 @@ infoCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 static int
-maxCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+maxCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   int startpos = 0, endpos = s->length - 1, arg, channel = -1;
   float maxsamp, minsamp;
   SnackLinkedFileInfo info;
-  static CONST84 char *subOptionStrings[] = {
+  static const char *subOptionStrings[] = {
     "-start", "-end", "-channel", NULL
   };
   enum subOptions {
@@ -694,12 +695,12 @@ maxCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 static int
-minCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+minCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   int startpos = 0, endpos = s->length - 1, arg, channel = -1;
   float maxsamp, minsamp;
   SnackLinkedFileInfo info;
-  static CONST84 char *subOptionStrings[] = {
+  static const char *subOptionStrings[] = {
     "-start", "-end", "-channel", NULL
   };
   enum subOptions {
@@ -779,7 +780,7 @@ minCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 static int
-changedCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+changedCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   if (objc != 3) {
     Tcl_WrongNumArgs(interp, 1, objv, "changed new|more");
@@ -808,7 +809,7 @@ changedCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 static int
-destroyCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+destroyCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   char *string = Tcl_GetStringFromObj(objv[0], NULL);
   int debug = s->debug;
@@ -837,7 +838,7 @@ destroyCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 int
-flushCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+flushCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   if (s->storeType != SOUND_IN_MEMORY) {
     Tcl_AppendResult(interp, "flush only works with in-memory sounds",
@@ -857,11 +858,11 @@ flushCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 static int
-configureCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+configureCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   int arg, filearg = 0, newobjc;
   Tcl_Obj **newobjv = NULL;
-  static CONST84 char *optionStrings[] = {
+  static const char *optionStrings[] = {
     "-load", "-file", "-channel", "-rate", "-frequency", "-channels",
     "-encoding", "-format", "-byteorder", "-buffersize", "-skiphead",
     "-guessproperties", "-precision", "-changecommand", "-fileformat",
@@ -1088,7 +1089,7 @@ configureCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 	}
       case BYTEORDER:
 	{
-	  int length;
+	  Tcl_Size length;
 	  char *str = Tcl_GetStringFromObj(objv[arg+1], &length);
 	  if (strncasecmp(str, "littleEndian", length) == 0) {
 	    SwapIfBE(s);
@@ -1127,7 +1128,7 @@ configureCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 	}
       case PRECISION:
 	{
-	  int length;
+	  Tcl_Size length;
 	  char *str = Tcl_GetStringFromObj(objv[arg+1], &length);
 	  if (strncasecmp(str, "double", length) == 0) {
 	    s->precision = SNACK_DOUBLE_PREC;
@@ -1248,9 +1249,9 @@ configureCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 static int
-cgetCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+cgetCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
-  static CONST84 char *optionStrings[] = {
+  static const char *optionStrings[] = {
     "-load", "-file", "-channel", "-rate", "-frequency", "-channels",
     "-encoding", "-format", "-byteorder", "-buffersize", "-skiphead",
     "-guessproperties", "-precision", "-changecommand", "-fileformat",
@@ -1380,7 +1381,7 @@ cgetCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 int filterSndCmd(Sound *s, Tcl_Interp *interp, int objc,
-		 Tcl_Obj *CONST objv[]);
+		 Tcl_Obj *const objv[]);
 
 #define NSOUNDCOMMANDS   45
 #define MAXSOUNDCOMMANDS 100
@@ -1388,7 +1389,7 @@ int filterSndCmd(Sound *s, Tcl_Interp *interp, int objc,
 static int nSoundCommands   = NSOUNDCOMMANDS;
 static int maxSoundCommands = MAXSOUNDCOMMANDS;
 
-CONST84 char *sndCmdNames[MAXSOUNDCOMMANDS] = {
+const char *sndCmdNames[MAXSOUNDCOMMANDS] = {
   "play",
   "read",
   "record",
@@ -1552,7 +1553,7 @@ extern "C"
 #endif
 int
 SoundCmd(ClientData clientData, Tcl_Interp *interp, int objc,
-	 Tcl_Obj *CONST objv[])
+	 Tcl_Obj *const objv[])
 {
   register Sound *s = (Sound *) clientData;
   int index;
@@ -1666,7 +1667,7 @@ extern int defaultSampleRate;
 
 int
 ParseSoundCmd(ClientData cdata, Tcl_Interp *interp, int objc,
-	      Tcl_Obj *CONST objv[], char** namep, Sound** sp)
+	      Tcl_Obj *const objv[], char** namep, Sound** sp)
 {
   Sound *s;
   int arg, arg1, filearg = 0, flag;
@@ -1681,10 +1682,10 @@ ParseSoundCmd(ClientData cdata, Tcl_Interp *interp, int objc,
   char *name;
   Tcl_HashTable *hTab = (Tcl_HashTable *) cdata;
   Tcl_HashEntry *hPtr;
-  int length = 0;
+  Tcl_Size length = 0;
   char *string = NULL;
   Tcl_Obj *cmdPtr = NULL;
-  static CONST84 char *optionStrings[] = {
+  static const char *optionStrings[] = {
     "-load", "-file", "-rate", "-frequency", "-channels", "-encoding",
     "-format", "-channel", "-byteorder", "-buffersize", "-skiphead",
     "-guessproperties", "-fileformat", "-precision", "-changecommand",
@@ -1996,7 +1997,7 @@ SoundDeleteCmd(ClientData clientData)
 
 int
 Snack_SoundCmd(ClientData cdata, Tcl_Interp *interp, int objc,
-	       Tcl_Obj *CONST objv[])
+	       Tcl_Obj *const objv[])
 {
   char *name;
   Sound *s = NULL;
@@ -2098,7 +2099,7 @@ Snack_AddSubCmd(int snackCmd, char *cmdName, Snack_CmdProc *cmdProc,
 int
 SetFcname(Sound *s, Tcl_Interp *interp, Tcl_Obj *obj)
 {
-  int length;
+  Tcl_Size length;
   char *str = Tcl_GetStringFromObj(obj, &length);
 
   if (s->fcname != NULL) {

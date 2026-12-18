@@ -151,17 +151,17 @@ typedef struct Sound {
 #define SNACK_DOUBLE_PREC 2
 
 extern int Snack_SoundCmd(ClientData cdata, Tcl_Interp *interp,
-			  int objc, Tcl_Obj *CONST objv[]);
+			  int objc, Tcl_Obj *const objv[]);
 
 extern void Snack_SoundDeleteCmd(ClientData cdata);
 
 extern int Snack_AudioCmd(ClientData cdata, Tcl_Interp *interp,
-			  int objc, Tcl_Obj *CONST objv[]);
+			  int objc, Tcl_Obj *const objv[]);
 
 extern void Snack_AudioDeleteCmd(ClientData cdata);
 
 extern int Snack_MixerCmd(ClientData cdata, Tcl_Interp *interp, int objc,
-			  Tcl_Obj *CONST objv[]);
+			  Tcl_Obj *const objv[]);
 
 extern void Snack_MixerDeleteCmd(ClientData clientData);
 
@@ -216,9 +216,9 @@ extern void Snack_MixerDeleteCmd(ClientData clientData);
 #define CHANNEL_HEADER_BUFFER 20000
 
 typedef int (soundCmd)(Sound *s, Tcl_Interp *interp, int objc,
-		     Tcl_Obj *CONST objv[]);
-typedef int (audioCmd)(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[]);
-typedef int (mixerCmd)(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[]);
+		     Tcl_Obj *const objv[]);
+typedef int (audioCmd)(Tcl_Interp *interp, int objc, Tcl_Obj *const objv[]);
+typedef int (mixerCmd)(Tcl_Interp *interp, int objc, Tcl_Obj *const objv[]);
 typedef void *Snack_CmdProc;
 typedef void (soundDelCmd)(Sound *s);
 typedef void (audioDelCmd)();
@@ -252,7 +252,7 @@ extern void SwapIfLE(Sound *s);
 extern int GetHeader(Sound *s, Tcl_Interp *interp, Tcl_Obj *obj);
 
 extern int PutHeader(Sound *s, Tcl_Interp *interp, int objc,
-		     Tcl_Obj *CONST objv[], int length);
+		     Tcl_Obj *const objv[], int length);
 
 extern int WriteLELong(Tcl_Channel ch, int32_t l);
 
@@ -278,7 +278,7 @@ typedef char *(extensionFileTypeProc)(char *buf);
 
 typedef int  (putHeaderProc)(Sound *s, Tcl_Interp *interp, Tcl_Channel ch,
 			     Tcl_Obj *obj, int objc,
-			     Tcl_Obj *CONST objv[], int length);
+			     Tcl_Obj *const objv[], int length);
 
 typedef int  (openProc)(Sound *s, Tcl_Interp *interp,Tcl_Channel *ch,
 			char *mode);
@@ -297,7 +297,7 @@ typedef int  (seekProc)(Sound *s, Tcl_Interp *interp, Tcl_Channel ch,
 typedef void (freeHeaderProc)(Sound *s);
 
 typedef int  (configureProc)(Sound *s, Tcl_Interp *interp, int objc,
-			     Tcl_Obj *CONST objv[]);
+			     Tcl_Obj *const objv[]);
 
 /* Deprecated: SnackFileFormat */
 
@@ -337,71 +337,71 @@ extern int GuessEncoding(Sound *s, unsigned char *buf, int len);
 extern char *GuessFileType(char *buf, int len, int eof);
 
 extern int lengthCmd(Sound *s, Tcl_Interp *interp, int objc,
-		     Tcl_Obj *CONST objv[]);
+		     Tcl_Obj *const objv[]);
 extern int insertCmd(Sound *s, Tcl_Interp *interp, int objc,
-		     Tcl_Obj *CONST objv[]);
+		     Tcl_Obj *const objv[]);
 extern int cropCmd(Sound *s, Tcl_Interp *interp, int objc,
-		   Tcl_Obj *CONST objv[]);
+		   Tcl_Obj *const objv[]);
 extern int copyCmd(Sound *s, Tcl_Interp *interp, int objc,
-		   Tcl_Obj *CONST objv[]);
+		   Tcl_Obj *const objv[]);
 extern int appendCmd(Sound *s, Tcl_Interp *interp, int objc,
-		     Tcl_Obj *CONST objv[]);
+		     Tcl_Obj *const objv[]);
 extern int concatenateCmd(Sound *s, Tcl_Interp *interp, int objc,
-			  Tcl_Obj *CONST objv[]);
+			  Tcl_Obj *const objv[]);
 extern int cutCmd(Sound *s, Tcl_Interp *interp, int objc,
-		  Tcl_Obj *CONST objv[]);
+		  Tcl_Obj *const objv[]);
 extern int convertCmd(Sound *s, Tcl_Interp *interp, int objc,
-		      Tcl_Obj *CONST objv[]);
+		      Tcl_Obj *const objv[]);
 extern int dBPowerSpectrumCmd(Sound *s, Tcl_Interp *interp, int objc,
-			      Tcl_Obj *CONST objv[]);
+			      Tcl_Obj *const objv[]);
 extern int powerSpectrumCmd(Sound *s, Tcl_Interp *interp, int objc,
-			    Tcl_Obj *CONST objv[]);
+			    Tcl_Obj *const objv[]);
 extern int speaturesCmd(Sound *s, Tcl_Interp *interp, int objc,
-			Tcl_Obj *CONST objv[]);
+			Tcl_Obj *const objv[]);
 extern int alCmd(Sound *s, Tcl_Interp *interp, int objc,
-		 Tcl_Obj *CONST objv[]);
+		 Tcl_Obj *const objv[]);
 extern int vpCmd(Sound *s, Tcl_Interp *interp, int objc,
-		 Tcl_Obj *CONST objv[]);
+		 Tcl_Obj *const objv[]);
 extern int joinCmd(Sound *s, Tcl_Interp *interp, int objc,
-		   Tcl_Obj *CONST objv[]);
+		   Tcl_Obj *const objv[]);
 extern int fitCmd(Sound *s, Tcl_Interp *interp, int objc,
-		  Tcl_Obj *CONST objv[]);
+		  Tcl_Obj *const objv[]);
 extern int inaCmd(Sound *s, Tcl_Interp *interp, int objc,
-		  Tcl_Obj *CONST objv[]);
+		  Tcl_Obj *const objv[]);
 extern int lastIndexCmd(Sound *s, Tcl_Interp *interp, int objc,
-			Tcl_Obj *CONST objv[]);
+			Tcl_Obj *const objv[]);
 extern int stretchCmd(Sound *s, Tcl_Interp *interp, int objc,
-		      Tcl_Obj *CONST objv[]);
+		      Tcl_Obj *const objv[]);
 extern int ocCmd(Sound *s, Tcl_Interp *interp, int objc,
-		 Tcl_Obj *CONST objv[]);
+		 Tcl_Obj *const objv[]);
 extern int arCmd(Sound *s, Tcl_Interp *interp, int objc,
-		 Tcl_Obj *CONST objv[]);
+		 Tcl_Obj *const objv[]);
 extern int mixCmd(Sound *s, Tcl_Interp *interp, int objc,
-		  Tcl_Obj *CONST objv[]);
+		  Tcl_Obj *const objv[]);
 extern int sampleCmd(Sound *s, Tcl_Interp *interp, int objc,
-		     Tcl_Obj *CONST objv[]);
+		     Tcl_Obj *const objv[]);
 extern int flipBitsCmd(Sound *s, Tcl_Interp *interp, int objc,
-		       Tcl_Obj *CONST objv[]);
+		       Tcl_Obj *const objv[]);
 extern int byteswapCmd(Sound *s, Tcl_Interp *interp, int objc,
-		       Tcl_Obj *CONST objv[]);
+		       Tcl_Obj *const objv[]);
 extern int readCmd(Sound *s, Tcl_Interp *interp, int objc,
-		   Tcl_Obj *CONST objv[]);
+		   Tcl_Obj *const objv[]);
 extern int writeCmd(Sound *s, Tcl_Interp *interp, int objc,
-		    Tcl_Obj *CONST objv[]);
+		    Tcl_Obj *const objv[]);
 extern int dataCmd(Sound *s, Tcl_Interp *interp, int objc,
-		   Tcl_Obj *CONST objv[]);
+		   Tcl_Obj *const objv[]);
 extern int playCmd(Sound *s, Tcl_Interp *interp, int objc,
-		   Tcl_Obj *CONST objv[]);
+		   Tcl_Obj *const objv[]);
 extern int recordCmd(Sound *s, Tcl_Interp *interp, int objc,
-		     Tcl_Obj *CONST objv[]);
+		     Tcl_Obj *const objv[]);
 extern int pauseCmd(Sound *s, Tcl_Interp *interp, int objc,
-		    Tcl_Obj *CONST objv[]);
+		    Tcl_Obj *const objv[]);
 extern int stopCmd(Sound *s, Tcl_Interp *interp, int objc,
-		   Tcl_Obj *CONST objv[]);
+		   Tcl_Obj *const objv[]);
 extern int current_positionCmd(Sound *s, Tcl_Interp *interp, int objc,
-			       Tcl_Obj *CONST objv[]);
+			       Tcl_Obj *const objv[]);
 extern int swapCmd(Sound *s, Tcl_Interp *interp, int objc,
-		   Tcl_Obj *CONST objv[]);
+		   Tcl_Obj *const objv[]);
 
 #define QUE_STRING "QUE"
 #define RAW_STRING "RAW"
@@ -433,7 +433,7 @@ extern int CloseMP3File(Sound *s, Tcl_Interp *interp, Tcl_Channel *ch);
 extern void FreeMP3Header(Sound *s);
 
 extern int ConfigMP3Header(Sound *s, Tcl_Interp *interp, int objc,
-			   Tcl_Obj *CONST objv[]);
+			   Tcl_Obj *const objv[]);
 
 typedef enum {
   SNACK_WIN_HAMMING,
@@ -454,20 +454,20 @@ extern void PreEmphase(float *sig, float presample, int len, float preemph);
 
 extern double SnackCurrentTime();
 
-extern CONST84 char *Snack_InitStubs (Tcl_Interp *interp, char *version,
+extern const char *Snack_InitStubs (Tcl_Interp *interp, char *version,
 				      int exact);
 
 extern int pitchCmd(Sound *s, Tcl_Interp *interp, int objc,
-		    Tcl_Obj *CONST objv[]);
+		    Tcl_Obj *const objv[]);
 
 extern int powerCmd(Sound *s, Tcl_Interp *interp, int objc,
-		    Tcl_Obj *CONST objv[]);
+		    Tcl_Obj *const objv[]);
 
 extern int reverseCmd(Sound *s, Tcl_Interp *interp, int objc,
-		      Tcl_Obj *CONST objv[]);
+		      Tcl_Obj *const objv[]);
 
 extern int formantCmd(Sound *s, Tcl_Interp *interp, int objc,
-		      Tcl_Obj *CONST objv[]);
+		      Tcl_Obj *const objv[]);
 
 #define ITEMBUFFERSIZE 100000
 
@@ -503,16 +503,16 @@ typedef struct jkQueuedSound {
 } jkQueuedSound;
 
 extern int shapeCmd(Sound *s, Tcl_Interp *interp, int objc,
-		    Tcl_Obj *CONST objv[]);
+		    Tcl_Obj *const objv[]);
 
 extern int dataSamplesCmd(Sound *s, Tcl_Interp *interp, int objc,
-			  Tcl_Obj *CONST objv[]);
+			  Tcl_Obj *const objv[]);
 
 extern int strcasecmp(const char *s1, const char *s2);
 extern int strncasecmp(const char *s1, const char *s2, size_t n);
 
 extern int Snack_FilterCmd(ClientData cdata, Tcl_Interp *interp, int objc,
-			   Tcl_Obj *CONST objv[]);
+			   Tcl_Obj *const objv[]);
 
 extern void Snack_FilterDeleteCmd(ClientData clientData);
 
@@ -520,10 +520,10 @@ typedef struct SnackFilter     *Snack_Filter;
 typedef struct SnackStreamInfo *Snack_StreamInfo;
 
 typedef Snack_Filter (createProc)(Tcl_Interp *interp, int objc,
-				    Tcl_Obj *CONST objv[]);
+				    Tcl_Obj *const objv[]);
 
 typedef int (configProc)(Snack_Filter f, Tcl_Interp *interp, int objc,
-			 Tcl_Obj *CONST objv[]);
+			 Tcl_Obj *const objv[]);
 
 typedef int (startProc)(Snack_Filter f, Snack_StreamInfo si);
 
@@ -569,27 +569,27 @@ typedef struct Snack_FilterType {
 void SnackCreateFilterTypes(Tcl_Interp *interp);
 
 extern int Snack_HSetCmd(ClientData cdata, Tcl_Interp *interp, int objc,
-			   Tcl_Obj *CONST objv[]);
+			   Tcl_Obj *const objv[]);
 
 extern void Snack_HSetDeleteCmd(ClientData clientData);
 
 extern int Snack_arCmd(ClientData cdata, Tcl_Interp *interp, int objc,
-			   Tcl_Obj *CONST objv[]);
+			   Tcl_Obj *const objv[]);
 
 extern void Snack_arDeleteCmd(ClientData clientData);
 
 extern int isynCmd(ClientData cdata, Tcl_Interp *interp, int objc,
-		   Tcl_Obj *CONST objv[]);
+		   Tcl_Obj *const objv[]);
 
 extern int osynCmd(ClientData cdata, Tcl_Interp *interp, int objc,
-		   Tcl_Obj *CONST objv[]);
+		   Tcl_Obj *const objv[]);
 
 extern int WriteSound(writeSamplesProc *writeProc, Sound *s,
 		      Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
 		      int startpos, int len);
 
-extern void Snack_RemoveOptions(int objc, Tcl_Obj *CONST objv[],
-				CONST84 char **subOptionStrings, int *newobjc,
+extern void Snack_RemoveOptions(int objc, Tcl_Obj *const objv[],
+				const char **subOptionStrings, int *newobjc,
 				Tcl_Obj **newobjv);
 
 #ifndef MAC
@@ -604,7 +604,8 @@ extern void Snack_RemoveOptions(int objc, Tcl_Obj *CONST objv[],
 extern void SnackPauseAudio();
 
 /* SVP 21SEP2021: 8.6 doesn't have Tcl_SeekOld or TellOld */
-#if TCL_MAJOR_VERSION == 8 && (TCL_MINOR_VERSION < 4 || TCL_MINOR_VERSION > 5)
+#if TCL_MAJOR_VERSION >= 9 || \
+    ( TCL_MAJOR_VERSION == 8 && (TCL_MINOR_VERSION < 4 || TCL_MINOR_VERSION > 5) )
 #define TCL_SEEK Tcl_Seek
 #define TCL_TELL Tcl_Tell
 #else
@@ -655,7 +656,7 @@ extern void Snack_DBPowerSpectrum(float *x);
 extern void Snack_PowerSpectrum(float *x);
 extern void Snack_CreateFilterType(Snack_FilterType *typePtr);
 extern int SaveSound(Sound *s, Tcl_Interp *interp, char *filename,
-		     Tcl_Obj *obj, int objc, Tcl_Obj *CONST objv[],
+		     Tcl_Obj *obj, int objc, Tcl_Obj *const objv[],
 		     int startpos, int len, char *type);
   */
 #ifdef __cplusplus

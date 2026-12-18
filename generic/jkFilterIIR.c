@@ -96,15 +96,15 @@ typedef struct iirFilter {
  */
 static int
 iirConfigProc(Snack_Filter f, Tcl_Interp *interp, int objc,
-	       Tcl_Obj *CONST objv[])
+	       Tcl_Obj *const objv[])
 {
-  int j, n;
+  Tcl_Size j, n;
   Tcl_Obj **impObj;
   double dither, noise;
   iirFilter_t iir = (iirFilter_t) f;
   
   int arg, arg1 = 0;
-  static CONST84 char *optionStrings[] = {
+  static const char *optionStrings[] = {
     "-impulse", "-numerator", "-denominator", "-noise", "-dither", NULL
   };
   enum options {
@@ -206,7 +206,7 @@ iirConfigProc(Snack_Filter f, Tcl_Interp *interp, int objc,
  */
 
 static Snack_Filter
-iirCreateProc(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+iirCreateProc(Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   iirFilter_t iir;
   

@@ -3419,7 +3419,7 @@ int
          totalFrames = (obj->length - (offset + ID3Extra)) / Si->bytesPerFrame;
       } else {
 #ifdef TCL_81_API
-         int length = 0;
+         Tcl_Size length = 0;
          Tcl_GetByteArrayFromObj(obj, &length);
          totalFrames = (length - (offset + ID3Extra)) / Si->bytesPerFrame;
 #endif
@@ -3788,10 +3788,10 @@ FreeMP3Header(Sound *s)
 
 int
   ConfigMP3Header(Sound *s, Tcl_Interp *interp, int objc,
-                  Tcl_Obj *CONST objv[]) {
+                  Tcl_Obj *const objv[]) {
    mp3Info *si = (mp3Info *)s->extHead;
    int arg, index;
-  static CONST84 char *optionStrings[] = {
+  static const char *optionStrings[] = {
       "-bitrate", NULL
    };
    enum options {

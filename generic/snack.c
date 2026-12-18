@@ -135,11 +135,11 @@ char *snackDumpFile = NULL;
 
 int
 Snack_DebugCmd(ClientData cdata, Tcl_Interp *interp, int objc,
-	       Tcl_Obj *CONST objv[])
+	       Tcl_Obj *const objv[])
 {
-  int len;
+  Tcl_Size len;
   char *str;
-  CONST84 char *patchLevelStr;
+  const char *patchLevelStr;
   
   if (objc > 1) {
     if (Tcl_GetIntFromObj(interp, objv[1], &debugLevel) != TCL_OK)
@@ -182,16 +182,16 @@ Snack_DebugCmd(ClientData cdata, Tcl_Interp *interp, int objc,
 
 #ifdef SNACK_CSLU_TOOLKIT
 extern int fromCSLUshWaveCmd(Sound *s, Tcl_Interp *interp, int objc,
-			     Tcl_Obj *CONST objv[]);
+			     Tcl_Obj *const objv[]);
 extern int toCSLUshWaveCmd(Sound *s, Tcl_Interp *interp, int objc,
-			   Tcl_Obj *CONST objv[]);
+			   Tcl_Obj *const objv[]);
 #endif
 
 int useOldObjAPI = 0;
 
 int
 Snack_setUseOldObjAPI(ClientData cdata, Tcl_Interp *interp, int objc,
-		      Tcl_Obj *CONST objv[])
+		      Tcl_Obj *const objv[])
 {
   useOldObjAPI = 1;
 
@@ -224,7 +224,7 @@ int
 Snack_Init(Tcl_Interp *interp)
 {
   Tcl_CmdInfo infoPtr;
-  CONST84 char *version;
+  const char *version;
   Tcl_HashTable *soundHashTable;
   union {
     char c[sizeof(short)];
@@ -233,7 +233,7 @@ Snack_Init(Tcl_Interp *interp)
   char rates[100];
   
 #ifdef USE_TCL_STUBS
-  if (Tcl_InitStubs(interp, "8", 0) == NULL) {
+  if (Tcl_InitStubs(interp, "8-", 0) == NULL) {
     return TCL_ERROR;
   }
 #endif
@@ -258,7 +258,7 @@ Snack_Init(Tcl_Interp *interp)
 
   if (Tcl_GetCommandInfo(interp, "button", &infoPtr) != 0) {
 #ifdef USE_TK_STUBS
-    if (Tk_InitStubs(interp, "8", 0) == NULL) {
+    if (Tk_InitStubs(interp, "8-", 0) == NULL) {
       return TCL_ERROR;
     }
 #endif

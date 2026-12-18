@@ -321,12 +321,12 @@ Snack_FileFormat snackSphFormat = {
 };
 
 /* Called by "load libsnacksphere" */
-EXPORT(int, Snacksphere_Init) _ANSI_ARGS_((Tcl_Interp *interp))
+EXPORT(int, Snacksphere_Init) (Tcl_Interp *interp)
 {
   int res;
   
 #ifdef USE_TCL_STUBS
-  if (Tcl_InitStubs(interp, "8", 0) == NULL) {
+  if (Tcl_InitStubs(interp, "8-", 0) == NULL) {
     return TCL_ERROR;
   }
 #endif

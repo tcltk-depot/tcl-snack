@@ -117,65 +117,65 @@ typedef enum {
 static Tk_ConfigSpec configSpecs[] = {
 
   {TK_CONFIG_ANCHOR, "-anchor", (char *) NULL, (char *) NULL,
-   "nw", Tk_Offset(WaveItem, anchor), TK_CONFIG_DONT_SET_DEFAULT},
+   "nw", offsetof(WaveItem, anchor), TK_CONFIG_DONT_SET_DEFAULT},
 
   {TK_CONFIG_CUSTOM, "-tags", (char *) NULL, (char *) NULL,
    (char *) NULL, 0, TK_CONFIG_NULL_OK, &waveTagsOption},
   
   {TK_CONFIG_STRING, "-sound", (char *) NULL, (char *) NULL,
-   "", Tk_Offset(WaveItem, newSoundName), TK_CONFIG_NULL_OK},
+   "", offsetof(WaveItem, newSoundName), TK_CONFIG_NULL_OK},
   
   {TK_CONFIG_INT, "-height", (char *) NULL, (char *) NULL,
-   "100", Tk_Offset(WaveItem, height), 0},
+   "100", offsetof(WaveItem, height), 0},
   
   {TK_CONFIG_PIXELS, "-width", (char *) NULL, (char *) NULL,
-   "378", Tk_Offset(WaveItem, widthSet), 0},
+   "378", offsetof(WaveItem, widthSet), 0},
   
   {TK_CONFIG_DOUBLE, "-pixelspersecond", "pps", (char *) NULL,
-   "250.0", Tk_Offset(WaveItem, pixpsec), 0},
+   "250.0", offsetof(WaveItem, pixpsec), 0},
 
   {TK_CONFIG_INT, "-start", (char *) NULL, (char *) NULL,
-   "0", Tk_Offset(WaveItem, startSmp), 0},
+   "0", offsetof(WaveItem, startSmp), 0},
   
   {TK_CONFIG_INT, "-end", (char *) NULL, (char *) NULL,
-   "-1", Tk_Offset(WaveItem, endSmp), 0},
+   "-1", offsetof(WaveItem, endSmp), 0},
   
   {TK_CONFIG_COLOR, "-fill", (char *) NULL, (char *) NULL,
-   "black", Tk_Offset(WaveItem, fg), TK_CONFIG_NULL_OK},
+   "black", offsetof(WaveItem, fg), TK_CONFIG_NULL_OK},
   
   {TK_CONFIG_BITMAP, "-stipple", (char *) NULL, (char *) NULL,
-   (char *) NULL, Tk_Offset(WaveItem, fillStipple), TK_CONFIG_NULL_OK},
+   (char *) NULL, offsetof(WaveItem, fillStipple), TK_CONFIG_NULL_OK},
 
   {TK_CONFIG_BOOLEAN, "-zerolevel", "zerolevel", (char *) NULL,
-   "yes", Tk_Offset(WaveItem, zeroLevel), TK_CONFIG_NULL_OK},
+   "yes", offsetof(WaveItem, zeroLevel), TK_CONFIG_NULL_OK},
 
   {TK_CONFIG_BOOLEAN, "-frame", (char *) NULL, (char *) NULL,
-   "no", Tk_Offset(WaveItem, frame), TK_CONFIG_NULL_OK},
+   "no", offsetof(WaveItem, frame), TK_CONFIG_NULL_OK},
 
   {TK_CONFIG_DOUBLE, "-limit", (char *) NULL, (char *) NULL,
-   "-1.0", Tk_Offset(WaveItem, limit), 0},
+   "-1.0", offsetof(WaveItem, limit), 0},
   
   {TK_CONFIG_INT, "-subsample", (char *) NULL, (char *) NULL,
-   "1", Tk_Offset(WaveItem, subSampleInt), TK_CONFIG_NULL_OK},
+   "1", offsetof(WaveItem, subSampleInt), TK_CONFIG_NULL_OK},
 
   {TK_CONFIG_STRING, "-channel", (char *) NULL, (char *) NULL,
-   "-1", Tk_Offset(WaveItem, channelStr), TK_CONFIG_NULL_OK},
+   "-1", offsetof(WaveItem, channelStr), TK_CONFIG_NULL_OK},
 
   {TK_CONFIG_STRING, "-shapefile", (char *) NULL, (char *) NULL,
-   "", Tk_Offset(WaveItem, preCompFile), TK_CONFIG_NULL_OK},
+   "", offsetof(WaveItem, preCompFile), TK_CONFIG_NULL_OK},
 
   {TK_CONFIG_STRING, "-progress", (char *) NULL, (char *) NULL,
-   "", Tk_Offset(WaveItem, progressCmd), TK_CONFIG_NULL_OK},
+   "", offsetof(WaveItem, progressCmd), TK_CONFIG_NULL_OK},
 
   {TK_CONFIG_INT, "-trimstart", (char *) NULL, (char *) NULL,
-   "0", Tk_Offset(WaveItem, trimstart), 0},
+   "0", offsetof(WaveItem, trimstart), 0},
 
   /* To be removed for 2.1 */
   {TK_CONFIG_INT, "-tround", (char *) NULL, (char *) NULL,
-   "0", Tk_Offset(WaveItem, remove), 0},
+   "0", offsetof(WaveItem, remove), 0},
 
   {TK_CONFIG_INT, "-debug", (char *) NULL, (char *) NULL,
-   "0", Tk_Offset(WaveItem, debug), 0},
+   "0", offsetof(WaveItem, debug), 0},
 
   {TK_CONFIG_END, (char *) NULL, (char *) NULL, (char *) NULL,
    (char *) NULL, 0, 0}
@@ -903,7 +903,7 @@ ConfigureWave(Tcl_Interp *interp, Tk_Canvas canvas, Tk_Item *itemPtr,
   if (argc == 0) return TCL_OK;
 
   if (Tk_ConfigureWidget(interp, tkwin, configSpecs, argc,
-			 (CONST84 char **)argv,
+			 (const char **)argv,
 			 (char *) wavePtr, flags) != TCL_OK) return TCL_ERROR;
 
   if (wavePtr->debug > 1) Snack_WriteLog("  Enter ConfigureWave\n");

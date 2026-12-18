@@ -91,8 +91,8 @@
 #   define EXPORT(a,b) a b
 #endif
 
-EXTERN EXPORT(int,Snack_Init) _ANSI_ARGS_((Tcl_Interp *interp));
-EXTERN EXPORT(int,Snack_SafeInit) _ANSI_ARGS_((Tcl_Interp *interp));
+EXTERN EXPORT(int,Snack_Init) (Tcl_Interp *interp);
+EXTERN EXPORT(int,Snack_SafeInit) (Tcl_Interp *interp);
 
 #pragma export reset
 

@@ -51,7 +51,7 @@ struct formantFilter {
 typedef struct formantFilter *formantFilter_t;
 
 static int formantConfigProc(Snack_Filter f, Tcl_Interp *interp, int objc,
-			     Tcl_Obj *CONST objv[]) {
+			     Tcl_Obj *const objv[]) {
   formantFilter_t mf = (formantFilter_t) f;
   /*  fprintf(stderr,"formantConfigProc\n");*/
 
@@ -85,7 +85,7 @@ static void calcCoeffs(double f,double bw, double *a, double *b, double *c) {
 }
 
 static Snack_Filter 
-formantCreateProc(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+formantCreateProc(Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   formantFilter_t mf;
   /*  fprintf(stderr,"formantCreateProc\n");*/
@@ -219,7 +219,7 @@ typedef struct generatorFilter *generatorFilter_t;
 
 
 static int generatorConfigProc(Snack_Filter f, Tcl_Interp *interp, int objc,
-			     Tcl_Obj *CONST objv[]) {
+			     Tcl_Obj *const objv[]) {
   generatorFilter_t mf = (generatorFilter_t) f;
   char *typestr;
 
@@ -278,7 +278,7 @@ static int generatorConfigProc(Snack_Filter f, Tcl_Interp *interp, int objc,
 }
 
 static Snack_Filter 
-generatorCreateProc(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[]) {
+generatorCreateProc(Tcl_Interp *interp, int objc, Tcl_Obj *const objv[]) {
   generatorFilter_t mf;
   /*  fprintf(stderr,"generatorCreateProc, objc = %d\n",objc);*/
   mf = (generatorFilter_t) ckalloc(sizeof(generatorFilter));

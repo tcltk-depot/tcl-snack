@@ -33,7 +33,7 @@ extern int rop, wop;
 char defaultMixerDevice[MAX_DEVICE_NAME_LENGTH];
 
 static int
-devicesCmd(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+devicesCmd(Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   int i, n;
   char *arr[MAX_NUM_DEVICES];
@@ -51,7 +51,7 @@ devicesCmd(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 static int
-selectCmd(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+selectCmd(Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   int i, n, found = 0;
   char *arr[MAX_NUM_DEVICES];
@@ -81,7 +81,7 @@ selectCmd(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 static int
-inputCmd(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+inputCmd(Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   char *jack, tmpstr[QUERYBUFSIZE];
 
@@ -104,7 +104,7 @@ inputCmd(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 static int
-inputsCmd(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+inputsCmd(Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   char tmpstr[QUERYBUFSIZE];
 
@@ -115,7 +115,7 @@ inputsCmd(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 static int
-outputCmd(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+outputCmd(Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   char *jack, tmpstr[QUERYBUFSIZE];
   
@@ -135,7 +135,7 @@ outputCmd(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 static int
-outputsCmd(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+outputsCmd(Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   char tmpstr[QUERYBUFSIZE];
 
@@ -146,7 +146,7 @@ outputsCmd(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 static int
-channelsCmd(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+channelsCmd(Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   char *line, tmpstr[QUERYBUFSIZE];
   
@@ -163,7 +163,7 @@ channelsCmd(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 static int
-volumeCmd(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+volumeCmd(Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   char *line, tmpstr[QUERYBUFSIZE];
 
@@ -191,7 +191,7 @@ volumeCmd(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 static int
-linesCmd(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+linesCmd(Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   char tmpstr[QUERYBUFSIZE];
 
@@ -202,7 +202,7 @@ linesCmd(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 }
 
 static int
-updateCmd(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
+updateCmd(Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   SnackMixerUpdateVars(interp);
   
@@ -215,7 +215,7 @@ updateCmd(Tcl_Interp *interp, int objc, Tcl_Obj *CONST objv[])
 int nMixerCommands   = NMIXERCOMMANDS;
 int maxMixerCommands = MAXMIXERCOMMANDS;
 
-CONST84 char *mixerCmdNames[MAXMIXERCOMMANDS] = {
+const char *mixerCmdNames[MAXMIXERCOMMANDS] = {
   "devices",
   "select",
   "input",
@@ -260,7 +260,7 @@ mixerDelCmd *mixerDelCmdProcs[MAXMIXERCOMMANDS] = {
 
 int
 Snack_MixerCmd(ClientData cdata, Tcl_Interp *interp, int objc,
-	       Tcl_Obj *CONST objv[])
+	       Tcl_Obj *const objv[])
 {
   int index;
 

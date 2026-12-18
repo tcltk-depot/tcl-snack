@@ -639,7 +639,7 @@ SnackMixerGetInputJack(char *buf, int n)
 }
 
 int
-SnackMixerSetInputJack(Tcl_Interp *interp, char *jack, CONST84 char *status)
+SnackMixerSetInputJack(Tcl_Interp *interp, char *jack, const char *status)
 {
   char *jackLabels[SOUND_MIXER_NRDEVICES] = SOUND_DEVICE_LABELS;
   int i, recSrc = 0, currSrc;
@@ -686,13 +686,13 @@ SnackMixerSetOutputJack(char *jack, char *status)
 static int dontTrace = 0;
 
 static char *
-JackVarProc(ClientData clientData, Tcl_Interp *interp, CONST84 char *name1,
-	    CONST84 char *name2, int flags)
+JackVarProc(ClientData clientData, Tcl_Interp *interp, const char *name1,
+	    const char *name2, int flags)
 {
   MixerLink *mixLink = (MixerLink *) clientData;
   char *jackLabels[SOUND_MIXER_NRDEVICES] = SOUND_DEVICE_LABELS;
   int i, recSrc = 0, status = 0;
-  CONST84 char *stringValue;
+  const char *stringValue;
   Tcl_Obj *obj, *var;
 
   if (dontTrace) return (char *) NULL;
@@ -700,7 +700,7 @@ JackVarProc(ClientData clientData, Tcl_Interp *interp, CONST84 char *name1,
   ioctl(mfd, SOUND_MIXER_READ_RECSRC, &recSrc);
 /*printf("JackVarProc %x %s %s\n", recSrc, name1, name2);*/
   if (flags & TCL_TRACE_UNSETS) {
-    if ((flags & TCL_TRACE_DESTROYED) && !(flags & TCL_INTERP_DESTROYED)) {
+    if ((flags & TCL_TRACE_DESTROYED) ) {
       for (i = 0; i < SOUND_MIXER_NRDEVICES; i++) {
 	if (strncasecmp(mixLink->jack, jackLabels[i], strlen(mixLink->jack))
 	    == 0) {
@@ -714,7 +714,7 @@ JackVarProc(ClientData clientData, Tcl_Interp *interp, CONST84 char *name1,
       }
       obj = Tcl_NewIntObj(status);
       var = Tcl_NewStringObj(mixLink->jackVar, -1);
-      Tcl_ObjSetVar2(interp, var, NULL, obj, TCL_GLOBAL_ONLY | TCL_PARSE_PART1);
+      Tcl_ObjSetVar2(interp, var, NULL, obj, TCL_GLOBAL_ONLY );
       Tcl_TraceVar(interp, mixLink->jackVar,
 		   TCL_GLOBAL_ONLY|TCL_TRACE_WRITES|TCL_TRACE_UNSETS,
 		   JackVarProc, mixLink);
@@ -739,7 +739,7 @@ JackVarProc(ClientData clientData, Tcl_Interp *interp, CONST84 char *name1,
       }
       obj = Tcl_NewIntObj(status);
       var = Tcl_NewStringObj(mixerLinks[i][0].jackVar, -1);
-      Tcl_ObjSetVar2(interp, var, NULL, obj, TCL_GLOBAL_ONLY |TCL_PARSE_PART1);
+      Tcl_ObjSetVar2(interp, var, NULL, obj, TCL_GLOBAL_ONLY );
     }
   }
   dontTrace = 0;
@@ -752,7 +752,7 @@ SnackMixerLinkJacks(Tcl_Interp *interp, char *jack, Tcl_Obj *var)
 {
   char *jackLabels[SOUND_MIXER_NRDEVICES] = SOUND_DEVICE_LABELS;
   int i, recSrc = 0, status;
-  CONST84 char *value;
+  const char *value;
 
   ioctl(mfd, SOUND_MIXER_READ_RECSRC, &recSrc);
 
@@ -770,8 +770,7 @@ SnackMixerLinkJacks(Tcl_Interp *interp, char *jack, Tcl_Obj *var)
 	SnackMixerSetInputJack(interp, mixerLinks[i][0].jack, value);
       } else {
 	Tcl_Obj *obj = Tcl_NewIntObj(status);
-	Tcl_ObjSetVar2(interp, var, NULL, obj, 
-		       TCL_GLOBAL_ONLY | TCL_PARSE_PART1);
+	Tcl_ObjSetVar2(interp, var, NULL, obj, TCL_GLOBAL_ONLY );
 
       }
       Tcl_TraceVar(interp, mixerLinks[i][0].jackVar,
@@ -864,21 +863,21 @@ SnackMixerSetVolume(char *line, int channel, int volume)
 }
 
 static char *
-VolumeVarProc(ClientData clientData, Tcl_Interp *interp, CONST84 char *name1,
-	      CONST84 char *name2, int flags)
+VolumeVarProc(ClientData clientData, Tcl_Interp *interp, const char *name1,
+	      const char *name2, int flags)
 {
   MixerLink *mixLink = (MixerLink *) clientData;
-  CONST84 char *stringValue;
+  const char *stringValue;
   
   if (flags & TCL_TRACE_UNSETS) {
-    if ((flags & TCL_TRACE_DESTROYED) && !(flags & TCL_INTERP_DESTROYED)) {
+    if ((flags & TCL_TRACE_DESTROYED) ) {
       Tcl_Obj *obj, *var;
       char tmp[VOLBUFSIZE];
 
       SnackMixerGetVolume(mixLink->mixer, mixLink->channel, tmp, VOLBUFSIZE);
       obj = Tcl_NewIntObj(atoi(tmp));
       var = Tcl_NewStringObj(mixLink->mixerVar, -1);
-      Tcl_ObjSetVar2(interp, var, NULL, obj, TCL_GLOBAL_ONLY | TCL_PARSE_PART1);
+      Tcl_ObjSetVar2(interp, var, NULL, obj, TCL_GLOBAL_ONLY );
       Tcl_TraceVar(interp, mixLink->mixerVar,
 		   TCL_GLOBAL_ONLY|TCL_TRACE_WRITES|TCL_TRACE_UNSETS,
 		   VolumeVarProc, mixLink);
@@ -896,11 +895,11 @@ VolumeVarProc(ClientData clientData, Tcl_Interp *interp, CONST84 char *name1,
 
 void
 SnackMixerLinkVolume(Tcl_Interp *interp, char *line, int n,
-		     Tcl_Obj *CONST objv[])
+		     Tcl_Obj *const objv[])
 {
   char *mixLabels[SOUND_MIXER_NRDEVICES] = SOUND_DEVICE_LABELS;
   int i, j, channel;
-  CONST84 char *value;
+  const char *value;
   char tmp[VOLBUFSIZE];
 
   for (i = 0; i < SOUND_MIXER_NRDEVICES; i++) {
@@ -921,8 +920,7 @@ SnackMixerLinkVolume(Tcl_Interp *interp, char *line, int n,
 	  Tcl_Obj *obj;
 	  SnackMixerGetVolume(line, channel, tmp, VOLBUFSIZE);
 	  obj = Tcl_NewIntObj(atoi(tmp));
-	  Tcl_ObjSetVar2(interp, objv[j+3], NULL, obj, 
-			 TCL_GLOBAL_ONLY | TCL_PARSE_PART1);
+	  Tcl_ObjSetVar2(interp, objv[j+3], NULL, obj, TCL_GLOBAL_ONLY );
 	}
 	Tcl_TraceVar(interp, mixerLinks[i][j].mixerVar,
 		     TCL_GLOBAL_ONLY|TCL_TRACE_WRITES|TCL_TRACE_UNSETS,
@@ -947,7 +945,7 @@ SnackMixerUpdateVars(Tcl_Interp *interp)
 			    tmp, VOLBUFSIZE);
 	obj = Tcl_NewIntObj(atoi(tmp));
 	var = Tcl_NewStringObj(mixerLinks[i][j].mixerVar, -1);
-	Tcl_ObjSetVar2(interp, var, NULL, obj, TCL_GLOBAL_ONLY|TCL_PARSE_PART1);
+	Tcl_ObjSetVar2(interp, var, NULL, obj, TCL_GLOBAL_ONLY);
       }
     }
     if (mixerLinks[i][0].jackVar != NULL) {
@@ -958,7 +956,7 @@ SnackMixerUpdateVars(Tcl_Interp *interp)
       }
       obj = Tcl_NewIntObj(status);
       var = Tcl_NewStringObj(mixerLinks[i][0].jackVar, -1);
-      Tcl_ObjSetVar2(interp, var, NULL, obj, TCL_GLOBAL_ONLY | TCL_PARSE_PART1);
+      Tcl_ObjSetVar2(interp, var, NULL, obj, TCL_GLOBAL_ONLY );
     }
   }
 }

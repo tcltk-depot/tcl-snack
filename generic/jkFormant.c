@@ -925,7 +925,7 @@ Sound
 
 int
 formantCmd(Sound *s, Tcl_Interp *interp, int objc,
-	   Tcl_Obj *CONST objv[])
+	   Tcl_Obj *const objv[])
 {
   int nform, i,j, lpc_ord, lpc_type, w_type;
   char *w_type_str = NULL;
@@ -936,7 +936,7 @@ formantCmd(Sound *s, Tcl_Interp *interp, int objc,
   Sound *formantsnd = NULL, *hpsrcsnd, *polesrcsnd;
   Tcl_Obj *list;
   int arg, startpos = 0, endpos = -1;
-  static CONST84 char *subOptionStrings[] = {
+  static const char *subOptionStrings[] = {
     "-start", "-end", "-progress",
     "-framelength", "-preemphasisfactor", "-numformants",
     "-lpcorder", "-windowlength", "-windowtype", "-lpctype",

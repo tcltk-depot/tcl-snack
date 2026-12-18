@@ -495,7 +495,7 @@ SnackMixerGetInputJack(char *buf, int n)
 }
 
 int
-SnackMixerSetInputJack(Tcl_Interp *interp, char *jack, CONST84 char *status)
+SnackMixerSetInputJack(Tcl_Interp *interp, char *jack, const char *status)
 {
   int jackLen = strlen(jack), start = 0, end = 0, mask;
 
@@ -559,12 +559,12 @@ SnackMixerSetOutputJack(char *jack, char *status)
 }
 
 static char *
-JackVarProc(ClientData clientData, Tcl_Interp *interp, CONST84 char *name1,
-	    CONST84 char *name2, int flags)
+JackVarProc(ClientData clientData, Tcl_Interp *interp, const char *name1,
+	    const char *name2, int flags)
 {
   MixerLink *mixLink = (MixerLink *) clientData;
   int i, recSrc = 0, status = 0;
-  CONST84 char *stringValue;
+  const char *stringValue;
   char *jackLabels[] = SNACK_JACK_LABELS;
   Tcl_Obj *obj, *var;
 
@@ -584,10 +584,10 @@ JackVarProc(ClientData clientData, Tcl_Interp *interp, CONST84 char *name1,
   }
 
   if (flags & TCL_TRACE_UNSETS) {
-    if ((flags & TCL_TRACE_DESTROYED) && !(flags & TCL_INTERP_DESTROYED)) {
+    if ((flags & TCL_TRACE_DESTROYED) ) {
       obj = Tcl_NewIntObj(status);
       var = Tcl_NewStringObj(mixLink->jackVar, -1);
-      Tcl_ObjSetVar2(interp, var, NULL, obj, TCL_GLOBAL_ONLY | TCL_PARSE_PART1);
+      Tcl_ObjSetVar2(interp, var, NULL, obj, TCL_GLOBAL_ONLY );
       Tcl_TraceVar(interp, mixLink->jackVar,
 		   TCL_GLOBAL_ONLY|TCL_TRACE_WRITES|TCL_TRACE_UNSETS,
 		   JackVarProc, mixLink);
@@ -606,7 +606,7 @@ JackVarProc(ClientData clientData, Tcl_Interp *interp, CONST84 char *name1,
   for (i = SNACK_NUMBER_OUTJACKS; i < SNACK_NUMBER_JACKS; i++) {
     obj = Tcl_NewIntObj((hpJacks & (1 << i))?1:0);
     var = Tcl_NewStringObj(mixerLinks[i][0].jackVar, -1);
-    Tcl_ObjSetVar2(interp, var, NULL, obj, TCL_GLOBAL_ONLY |TCL_PARSE_PART1);
+    Tcl_ObjSetVar2(interp, var, NULL, obj, TCL_GLOBAL_ONLY );
   }
 
   return (char *) NULL;
@@ -617,7 +617,7 @@ SnackMixerLinkJacks(Tcl_Interp *interp, char *jack, Tcl_Obj *var)
 {
   char *jackLabels[] = SNACK_JACK_LABELS;
   int i, status;
-  CONST84 char *value;
+  const char *value;
 
   for (i = 0; i < SNACK_NUMBER_JACKS; i++) {
     if (strncasecmp(jack, jackLabels[i], strlen(jack)) == 0) {
@@ -637,8 +637,7 @@ SnackMixerLinkJacks(Tcl_Interp *interp, char *jack, Tcl_Obj *var)
 	}
       } else {
 	Tcl_Obj *obj = Tcl_NewIntObj(status);
-	Tcl_ObjSetVar2(interp, var, NULL, obj, 
-		       TCL_GLOBAL_ONLY | TCL_PARSE_PART1);
+	Tcl_ObjSetVar2(interp, var, NULL, obj, TCL_GLOBAL_ONLY );
       }
       Tcl_TraceVar(interp, mixerLinks[i][0].jackVar,
 		   TCL_GLOBAL_ONLY|TCL_TRACE_WRITES|TCL_TRACE_UNSETS,
@@ -683,21 +682,21 @@ SnackMixerSetVolume(char *line, int channel, int volume)
 }
 
 static char *
-VolumeVarProc(ClientData clientData, Tcl_Interp *interp, CONST84 char *name1,
-	      CONST84 char *name2, int flags)
+VolumeVarProc(ClientData clientData, Tcl_Interp *interp, const char *name1,
+	      const char *name2, int flags)
 {
   MixerLink *mixLink = (MixerLink *) clientData;
-  CONST84 char *stringValue;
+  const char *stringValue;
   
   if (flags & TCL_TRACE_UNSETS) {
-    if ((flags & TCL_TRACE_DESTROYED) && !(flags & TCL_INTERP_DESTROYED)) {
+    if ((flags & TCL_TRACE_DESTROYED) ) {
       Tcl_Obj *obj, *var;
       char tmp[VOLBUFSIZE];
 
       SnackMixerGetVolume(mixLink->mixer, mixLink->channel, tmp, VOLBUFSIZE);
       obj = Tcl_NewIntObj(atoi(tmp));
       var = Tcl_NewStringObj(mixLink->mixerVar, -1);
-      Tcl_ObjSetVar2(interp, var, NULL, obj, TCL_GLOBAL_ONLY | TCL_PARSE_PART1);
+      Tcl_ObjSetVar2(interp, var, NULL, obj, TCL_GLOBAL_ONLY );
       Tcl_TraceVar(interp, mixLink->mixerVar,
 		   TCL_GLOBAL_ONLY|TCL_TRACE_WRITES|TCL_TRACE_UNSETS,
 		   VolumeVarProc, mixLink);
@@ -714,11 +713,11 @@ VolumeVarProc(ClientData clientData, Tcl_Interp *interp, CONST84 char *name1,
 
 void
 SnackMixerLinkVolume(Tcl_Interp *interp, char *line, int n,
-		     Tcl_Obj *CONST objv[])
+		     Tcl_Obj *const objv[])
 {
   char *mixLabels[] = SNACK_MIXER_LABELS;
   int i, j, channel;
-  CONST84 char *value;
+  const char *value;
   char tmp[VOLBUFSIZE];
 
   for (i = 0; i < SNACK_NUMBER_MIXERS; i++) {
@@ -739,8 +738,7 @@ SnackMixerLinkVolume(Tcl_Interp *interp, char *line, int n,
 	  Tcl_Obj *obj;
 	  SnackMixerGetVolume(line, channel, tmp, VOLBUFSIZE);
 	  obj = Tcl_NewIntObj(atoi(tmp));
-	  Tcl_ObjSetVar2(interp, objv[j+3], NULL, obj, 
-			 TCL_GLOBAL_ONLY | TCL_PARSE_PART1);
+	  Tcl_ObjSetVar2(interp, objv[j+3], NULL, obj, TCL_GLOBAL_ONLY );
 	}
 	Tcl_TraceVar(interp, mixerLinks[i][j].mixerVar,
 		     TCL_GLOBAL_ONLY|TCL_TRACE_WRITES|TCL_TRACE_UNSETS,
@@ -764,7 +762,7 @@ SnackMixerUpdateVars(Tcl_Interp *interp)
 			    tmp, VOLBUFSIZE);
 	obj = Tcl_NewIntObj(atoi(tmp));
 	var = Tcl_NewStringObj(mixerLinks[i][j].mixerVar, -1);
-	Tcl_ObjSetVar2(interp, var, NULL, obj, TCL_GLOBAL_ONLY|TCL_PARSE_PART1);
+	Tcl_ObjSetVar2(interp, var, NULL, obj, TCL_GLOBAL_ONLY);
       }
     }
   }

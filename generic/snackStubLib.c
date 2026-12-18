@@ -60,10 +60,10 @@ SnackStubs *snackStubsPtr;
  *----------------------------------------------------------------------
  */
 
-CONST84 char *
+const char *
 Snack_InitStubs (Tcl_Interp *interp, char *version, int exact)
 {
-  CONST84 char *actualVersion;
+  const char *actualVersion;
   
   actualVersion = Tcl_PkgRequireEx(interp, "snack", version, exact,
 				   (ClientData *) &snackStubsPtr);
