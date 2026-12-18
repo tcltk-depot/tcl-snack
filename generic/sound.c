@@ -161,16 +161,10 @@ Sound_Init(Tcl_Interp *interp)
     useOldObjAPI = 1;
   }
 
-#ifdef TCL_81_API
   if (Tcl_PkgProvideEx(interp, "sound", SNACK_VERSION,
 		       (ClientData) &snackStubs) != TCL_OK) {
     return TCL_ERROR;
   }
-#else
-  if (Tcl_PkgProvide(interp, "sound", SNACK_VERSION) != TCL_OK) {
-    return TCL_ERROR;
-  }
-#endif
 
   soundHashTable = (Tcl_HashTable *) ckalloc(sizeof(Tcl_HashTable));
   filterHashTable = (Tcl_HashTable *) ckalloc(sizeof(Tcl_HashTable));

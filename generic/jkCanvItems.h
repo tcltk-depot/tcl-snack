@@ -97,7 +97,7 @@ extern int  CheckLPCorder(Tcl_Interp *interp, int lpcorder);
 		   destx, desty, srcx, srcy, width, height);
 #endif
 
-#if defined(WIN) || defined(MAC) || defined(MAC_OSX_TK)
+#if defined(MAC) || defined(MAC_OSX_TK)
 #  define XFree(data) {if ((data) != NULL) ckfree((char *) (data));}
 #endif
 

@@ -20,12 +20,11 @@
  */
 
 #include "tcl.h"
-#include "snack.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
-#define USE_OLD_CANVAS /* To keep Tk8.3 happy */
 #include "tk.h"
+#include "snack.h"
 #include "jkCanvItems.h"
 #include <string.h>
 
@@ -188,11 +187,11 @@ static void   ComputeSectionBbox(Tk_Canvas canvas, SectionItem *sectPtr);
 static int    ComputeSectionCoords(Tk_Item *itemPtr);
 
 static int    ConfigureSection(Tcl_Interp *interp, Tk_Canvas canvas,
-			       Tk_Item *itemPtr, int argc,
-			       char **argv, int flags);
+			       Tk_Item *itemPtr, Tcl_Size argc,
+			       Tcl_Obj *const argv[], int flags);
 
 static int    CreateSection(Tcl_Interp *interp,	Tk_Canvas canvas,
-			    struct Tk_Item *itemPtr, int argc, char **argv);
+			    struct Tk_Item *itemPtr, Tcl_Size argc, Tcl_Obj *const argv[]);
 
 static void   DeleteSection(Tk_Canvas canvas, Tk_Item *itemPtr,
 			    Display *display);
@@ -206,7 +205,7 @@ static void   ScaleSection(Tk_Canvas canvas, Tk_Item *itemPtr,
 			   double scaleX, double scaleY);
 
 static int    SectionCoords(Tcl_Interp *interp,	Tk_Canvas canvas,
-			    Tk_Item *itemPtr, int argc, char **argv);
+			    Tk_Item *itemPtr, Tcl_Size argc, Tcl_Obj *const argv[]);
 
 static int    SectionToArea(Tk_Canvas canvas, Tk_Item *itemPtr,
 			    double *rectPtr);
@@ -233,7 +232,7 @@ Tk_ItemType snackSectionType = {
   SectionCoords,
   DeleteSection,
   DisplaySection,
-  0,
+  TK_CONFIG_OBJS,
   SectionToPoint,
   SectionToArea,
   SectionToPS,
@@ -249,7 +248,7 @@ Tk_ItemType snackSectionType = {
 
 static int
 CreateSection(Tcl_Interp *interp, Tk_Canvas canvas, Tk_Item *itemPtr,
-	   int argc, char **argv)
+	   Tcl_Size argc, Tcl_Obj *const argv[])
 {
   SectionItem *sectPtr = (SectionItem *) itemPtr;
 
@@ -326,8 +325,8 @@ CreateSection(Tcl_Interp *interp, Tk_Canvas canvas, Tk_Item *itemPtr,
   }
 
 
-  if ((Tk_CanvasGetCoord(interp, canvas, argv[0], &sectPtr->x) != TCL_OK) ||
-      (Tk_CanvasGetCoord(interp, canvas, argv[1], &sectPtr->y) != TCL_OK))
+  if ((Tk_CanvasGetCoordFromObj(interp, canvas, argv[0], &sectPtr->x) != TCL_OK) ||
+      (Tk_CanvasGetCoordFromObj(interp, canvas, argv[1], &sectPtr->y) != TCL_OK))
     return TCL_ERROR;
   
   if (ConfigureSection(interp, canvas, itemPtr, argc-2, argv+2, 0) == TCL_OK)
@@ -339,7 +338,7 @@ CreateSection(Tcl_Interp *interp, Tk_Canvas canvas, Tk_Item *itemPtr,
 
 static int
 SectionCoords(Tcl_Interp *interp, Tk_Canvas canvas, Tk_Item *itemPtr,
-	      int argc, char **argv)
+	       Tcl_Size argc, Tcl_Obj *const argv[])
 {
   SectionItem *wPtr = (SectionItem *) itemPtr;
   char xc[TCL_DOUBLE_SPACE], yc[TCL_DOUBLE_SPACE];
@@ -349,15 +348,15 @@ SectionCoords(Tcl_Interp *interp, Tk_Canvas canvas, Tk_Item *itemPtr,
     Tcl_PrintDouble(interp, wPtr->y, yc);
     Tcl_AppendResult(interp, xc, " ", yc, (char *) NULL);
   } else if (argc == 2) {
-    if ((Tk_CanvasGetCoord(interp, canvas, argv[0], &wPtr->x) != TCL_OK) ||
-	(Tk_CanvasGetCoord(interp, canvas, argv[1], &wPtr->y) != TCL_OK)) {
+    if ((Tk_CanvasGetCoordFromObj(interp, canvas, argv[0], &wPtr->x) != TCL_OK) ||
+	(Tk_CanvasGetCoordFromObj(interp, canvas, argv[1], &wPtr->y) != TCL_OK)) {
       return TCL_ERROR;
     }
     ComputeSectionBbox(canvas, wPtr);
   } else {
     char buf[80];
 
-    sprintf(buf, "wrong # coordinates: expected 0 or 2, got %d", argc);
+    sprintf(buf, "wrong # coordinates: expected 0 or 2, got %d", (int)argc);
     Tcl_SetResult(interp, buf, TCL_VOLATILE);
 
     return TCL_ERROR;
@@ -730,7 +729,7 @@ UpdateSection(ClientData clientData, int flag)
 
 static int
 ConfigureSection(Tcl_Interp *interp, Tk_Canvas canvas, Tk_Item *itemPtr, 
-	      int argc, char **argv, int flags)
+	      Tcl_Size argc, Tcl_Obj *const argv[], int flags)
 {
   SectionItem *sectPtr = (SectionItem *) itemPtr;
   Sound *s = sectPtr->sound;
@@ -744,14 +743,16 @@ ConfigureSection(Tcl_Interp *interp, Tk_Canvas canvas, Tk_Item *itemPtr,
   if (argc == 0) return TCL_OK;
 
   if (Tk_ConfigureWidget(interp, tkwin, configSpecs, argc,
-			 (const char **)argv,
-			 (char *) sectPtr, flags) != TCL_OK) return TCL_ERROR;
+			 (void *)argv,
+			 (char *) sectPtr, flags|TK_CONFIG_OBJS) != TCL_OK) return TCL_ERROR;
 
   if (sectPtr->debug) Snack_WriteLog("Enter ConfigureSection\n");
 
   for (i = 0; configSpecs[i].type != TK_CONFIG_END; i++) {
     for (j = 0; j < argc; j += 2) {
-      if (strncmp(argv[j], configSpecs[i].argvName, strlen(argv[j])) == 0) {
+      Tcl_Size len;
+      char *str = Tcl_GetStringFromObj(argv[j], &len);
+      if (strncmp(str, configSpecs[i].argvName, len) == 0) {
 	configSpecs[i].specFlags |= TK_CONFIG_OPTION_SPECIFIED;
 	break;
       }
@@ -760,25 +761,27 @@ ConfigureSection(Tcl_Interp *interp, Tk_Canvas canvas, Tk_Item *itemPtr,
 
 #if defined(MAC) || defined(MAC_OSX_TCL)
   for (i = 0; i < argc; i++) {
-    if (strncmp(argv[i], "-anchor", strlen(argv[i])) == 0) {
+     Tcl_Size l;
+     char *str = Tcl_GetStringFromObj(argv[i], &l);
+     if (strncmp(str, "-anchor", strlen(l)) == 0) {
       i++;
-      if (strcmp(argv[i], "ne") == 0) {
+      if (strcmp(str, "ne") == 0) {
 	sectPtr->anchor = 1;
-      } else if (strcmp(argv[i], "nw") == 0) {
+      } else if (strcmp(str, "nw") == 0) {
 	sectPtr->anchor = 7;
-      } else if (strcmp(argv[i], "n") == 0) {
+      } else if (strcmp(str, "n") == 0) {
 	sectPtr->anchor = 0;
-      } else if (strcmp(argv[i], "e") == 0) {
+      } else if (strcmp(str, "e") == 0) {
 	sectPtr->anchor = 2;
-      } else if (strcmp(argv[i], "se") == 0) {
+      } else if (strcmp(str, "se") == 0) {
 	sectPtr->anchor = 3;
-      } else if (strcmp(argv[i], "sw") == 0) {
+      } else if (strcmp(str, "sw") == 0) {
 	sectPtr->anchor = 5;
-      } else if (strcmp(argv[i], "s") == 0) {
+      } else if (strcmp(str, "s") == 0) {
 	sectPtr->anchor = 4;
-      } else if (strcmp(argv[i], "w") == 0) {
+      } else if (strcmp(str, "w") == 0) {
 	sectPtr->anchor = 6;
-      } else if (strncmp(argv[i], "center", strlen(argv[i])) == 0) {
+      } else if (strncmp(str, "center", strlen(argv[i])) == 0) {
 	sectPtr->anchor = 8;
       }
       break;

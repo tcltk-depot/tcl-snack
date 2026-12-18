@@ -723,7 +723,8 @@ int
 appendCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
   Sound *t, *dummy;
-  int arg, startpos = 0, endpos = -1, length = 0;
+  int arg, startpos = 0, endpos = -1;
+  Tcl_Size length = 0;
   char *filetype, *str;
   static const char *subOptionStrings[] = {
     "-rate", "-frequency", "-skiphead", "-byteorder", "-channels",

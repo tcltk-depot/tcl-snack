@@ -446,7 +446,7 @@ SnackAudioOpen(ADesc *A, Tcl_Interp *interp, char *device,
 	  Tcl_AppendResult(interp, "Failed allocating audio block.", NULL);
 	  return TCL_ERROR;
 	}
-	if (A->debug > 2) Snack_WriteLogInt("    blockaddr", (int) blockIn[i]);
+	if (A->debug > 2) Snack_WriteLogInt("    blockaddr", (int) (size_t)blockIn[i]);
 	memset(&waveHdrIn[i], 0, sizeof(WAVEHDR));
 
 	waveHdrIn[i].lpData = blockIn[i];
@@ -570,7 +570,7 @@ SnackAudioClose(ADesc *A)
     case RECORD:
       if (A->lplpDscb==0) {
 	if (A->debug > 2) {
-	  Snack_WriteLogInt("    Exit SnackAudioClose",(int)A->lplpDscb);
+	  Snack_WriteLogInt("    Exit SnackAudioClose",(int)(size_t)A->lplpDscb);
 	}
 	return(0);
       }
@@ -619,7 +619,7 @@ SnackAudioClose(ADesc *A)
 	  Snack_WriteLogInt("    waveInUnprepareHeader error", res);
 	if (blockIn[i]) {
 	  ckfree(blockIn[i]);
-	  if (A->debug > 2) Snack_WriteLogInt("    freeing", (int) blockIn[i]);
+	  if (A->debug > 2) Snack_WriteLogInt("    freeing", (int) (size_t)blockIn[i]);
 	  blockIn[i] = NULL;
 	}
       }
@@ -817,13 +817,13 @@ SnackAudioRead(ADesc *A, void *buf, int nFrames)
 
     if (hr == DS_OK) {
       if (A->debug > 2) {
-	Snack_WriteLogInt("    memcpy to", (int) lpvPtr1);
+	Snack_WriteLogInt("    memcpy to", (int) (size_t)lpvPtr1);
 	Snack_WriteLogInt("    length", dwBytes1);
       }
       memcpy(buf, lpvPtr1, dwBytes1);
       if (NULL != lpvPtr2) { 
 	if (A->debug > 2) {
-	  Snack_WriteLogInt("    memcpy2 to", (int) lpvPtr2);
+	  Snack_WriteLogInt("    memcpy2 to", (int) (size_t)lpvPtr2);
 	  Snack_WriteLogInt("    length2", dwBytes2);
 	}
 	memcpy((char*)buf+dwBytes1, lpvPtr2, dwBytes2); 
@@ -960,13 +960,13 @@ SnackAudioWrite(ADesc *A, void *buf, int nFrames)
     }
     if (hr == DS_OK) {
       if (A->debug > 2) {
-	Snack_WriteLogInt("    memcpy to", (int) lpvPtr1);
+	Snack_WriteLogInt("    memcpy to", (int) (size_t)lpvPtr1);
 	Snack_WriteLogInt("    length", dwBytes1);
       }
       memcpy(lpvPtr1, buf, dwBytes1);
       if (NULL != lpvPtr2) { 
 	if (A->debug > 2) {
-	  Snack_WriteLogInt("    memcpy2 to", (int) lpvPtr2);
+	  Snack_WriteLogInt("    memcpy2 to", (int) (size_t)lpvPtr2);
 	  Snack_WriteLogInt("    length2", dwBytes2);
 	}
 	memcpy(lpvPtr2, (char*)buf+dwBytes1, dwBytes2); 

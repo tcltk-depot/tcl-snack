@@ -19,9 +19,6 @@ proc Start {} {
     foreach {host port} [split $server :] break
     set sock [socket $host $port]
     fconfigure $sock -translation binary
-    if {$::tcl_version > 8.0} {
-	fconfigure $sock -encoding binary
-    }
 
     # Notify audio server that a play operation is due
 

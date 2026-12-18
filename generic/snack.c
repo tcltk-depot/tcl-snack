@@ -245,16 +245,10 @@ Snack_Init(Tcl_Interp *interp)
     useOldObjAPI = 1;
   }
 
-#ifdef TCL_81_API
   if (Tcl_PkgProvideEx(interp, "snack", SNACK_VERSION,
 		       (ClientData) &snackStubs) != TCL_OK) {
     return TCL_ERROR;
   }
-#else
-  if (Tcl_PkgProvide(interp, "snack", SNACK_VERSION) != TCL_OK) {
-    return TCL_ERROR;
-  }
-#endif
 
   if (Tcl_GetCommandInfo(interp, "button", &infoPtr) != 0) {
 #ifdef USE_TK_STUBS

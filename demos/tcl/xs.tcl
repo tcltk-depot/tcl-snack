@@ -4723,9 +4723,6 @@ if [info exists demoFlag] {
 }
 if {$argv == "-"} {
     fconfigure stdin -translation binary -blocking 0
-    if {$tcl_version > 8.0} {
-	fconfigure stdin -encoding binary
-    }
     fileevent stdin readable GetStdin
 } elseif [llength $argv] {
     if {[llength $argv] > 1} { set v(autoload) 0 }

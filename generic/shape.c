@@ -293,9 +293,7 @@ int shapeCmd(Sound *s, Tcl_Interp *interp, int objc,
       Tcl_SetObjLength(resObj, nbytes);
       p = (Maxmin *) resObj->bytes;
     } else {
-#ifdef TCL_81_API
       p = (Maxmin *) Tcl_SetByteArrayLength(resObj, nbytes);
-#endif
     }
   }
 
@@ -428,9 +426,7 @@ int dataSamplesCmd(Sound *s, Tcl_Interp *interp, int objc,
     Tcl_SetObjLength(resObj, nbytes);
     p = (short *) resObj->bytes;
   } else {
-#ifdef TCL_81_API
     p = (short *) Tcl_SetByteArrayLength(resObj, nbytes);
-#endif
   }
 
   /* Put samples into array as binary shorts */

@@ -13,9 +13,6 @@ test data-1.1 {data command, read sound from binary variable} {
     return $res
   }
   fconfigure $fd -translation binary
-  if {$::tcl_version > 8.0} {
-    fconfigure $fd -encoding binary
-  }
   set data [read $fd]
   
   set s [snack::sound snd]
@@ -47,9 +44,6 @@ test data-3.1 {data command, append binary variable} {
     return $res
   }
   fconfigure $fd -translation binary
-  if {$::tcl_version > 8.0} {
-    fconfigure $fd -encoding binary
-  }
   set data [read $fd]
   set s [snack::sound snd]
   $s length 1000

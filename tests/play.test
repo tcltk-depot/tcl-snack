@@ -49,9 +49,6 @@ test play-1.1.4 {play command, -channel, data in WAV format} {
 
   set fd [open ex1.wav]
   fconfigure $fd -translation binary
-  if {$::tcl_version > 8.0} {
-    fconfigure $fd -encoding binary
-  }
   set data [read $fd]
   close $fd
 
@@ -59,9 +56,6 @@ test play-1.1.4 {play command, -channel, data in WAV format} {
 
   set sock [socket localhost 24680]
   fconfigure $sock -translation binary -blocking 1
-  if {$::tcl_version > 8.0} {
-    fconfigure $sock -encoding binary
-  }
   puts -nonewline $sock $data
   close $sock
  
@@ -89,9 +83,6 @@ test play-1.1.5 {play command, -channel, data in AU format} {
 
   set sock [socket localhost 24681]
   fconfigure $sock -translation binary -blocking 1
-  if {$::tcl_version > 8.0} {
-    fconfigure $sock -encoding binary
-  }
   puts -nonewline $sock $data
   close $sock
  
@@ -119,9 +110,6 @@ test play-1.1.6 {play command, -channel, data as littleEndian shorts} {
 
   set sock [socket localhost 24682]
   fconfigure $sock -translation binary -blocking 1
-  if {$::tcl_version > 8.0} {
-    fconfigure $sock -encoding binary
-  }
   puts -nonewline $sock $data
   close $sock
  
@@ -149,9 +137,6 @@ test play-1.1.7 {play command, -channel, data as bigEndian shorts} {
 
   set sock [socket localhost 24683]
   fconfigure $sock -translation binary -blocking 1
-  if {$::tcl_version > 8.0} {
-    fconfigure $sock -encoding binary
-  }
   puts -nonewline $sock $data
   close $sock
  
@@ -179,9 +164,6 @@ test play-1.1.8 {play command, -channel, data length 0} {
 
   set sock [socket localhost 24684]
   fconfigure $sock -translation binary -blocking 1
-  if {$::tcl_version > 8.0} {
-    fconfigure $sock -encoding binary
-  }
   puts -nonewline $sock $data
   close $sock
  
@@ -213,9 +195,6 @@ test play-1.1.9 {play command, -channel, data with 1024 initial zeros} {
 
   set sock [socket localhost 24685]
   fconfigure $sock -translation binary -blocking 1
-  if {$::tcl_version > 8.0} {
-    fconfigure $sock -encoding binary
-  }
   puts -nonewline $sock $data
   close $sock
  

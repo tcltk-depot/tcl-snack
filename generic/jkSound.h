@@ -138,8 +138,10 @@ typedef struct Sound {
 #define WRITE   2
 #define PAUSED  3
 
-#ifndef _MSC_VER
+#ifndef min
 #define min(a,b) ((a)<(b)?(a):(b))
+#endif
+#ifndef max
 #define max(a,b) ((a)>(b)?(a):(b))
 #endif
 

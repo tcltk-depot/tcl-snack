@@ -528,10 +528,8 @@ ReadSound(readSamplesProc *readProc, Sound *s, Tcl_Interp *interp,
       if (useOldObjAPI) {
 	ptr = (unsigned char *) obj->bytes;
       } else {
-#ifdef TCL_81_API
 	Tcl_GetByteArrayFromObj(obj, &length);
 	ptr = Tcl_GetByteArrayFromObj(obj, NULL);
-#endif
       }
       if (readProc == NULL) {
 	memcpy(b, &ptr[totrlen + s->headSize + startpos * s->sampsize
@@ -929,10 +927,8 @@ WriteSound(writeSamplesProc *writeProc, Sound *s, Tcl_Interp *interp,
       Tcl_SetObjLength(obj, s->headSize + len * s->sampsize);
       p = (unsigned char *) &obj->bytes[s->headSize];
     } else {
-#ifdef TCL_81_API
       p = Tcl_SetByteArrayLength(obj, s->headSize +len * s->sampsize);
       p = &p[s->headSize];
-#endif
     }
     for (i = startpos, j = 0; i < startpos + len; i++, j++) {
       short *sp = (short *) p;
@@ -1321,12 +1317,10 @@ GetRawHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
     if (useOldObjAPI) {
       s->length = (obj->length  - s->skipBytes) / (s->sampsize * s->nchannels);
     } else {
-#ifdef TCL_81_API
       Tcl_Size length = 0;
       
       Tcl_GetByteArrayFromObj(obj, &length);
       s->length = (length - s->skipBytes) / (s->sampsize * s->nchannels);
-#endif
     }
   }
   s->headSize = s->skipBytes;
@@ -1399,12 +1393,10 @@ GetSmpHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
     if (useOldObjAPI) {
       s->length = (obj->length - NIST_HEADERSIZE) / (s->sampsize * s->nchannels);
     } else {
-#ifdef TCL_81_API
       Tcl_Size length = 0;
       
       Tcl_GetByteArrayFromObj(obj, &length);
       s->length = (length - NIST_HEADERSIZE) / (s->sampsize * s->nchannels);
-#endif
     }
   }
   s->headSize = NIST_HEADERSIZE;
@@ -1455,10 +1447,8 @@ PutSmpHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
       Tcl_SetObjLength(obj, NIST_HEADERSIZE);
       memcpy(obj->bytes, buf, NIST_HEADERSIZE);
     } else {
-#ifdef TCL_81_API
       unsigned char *p = Tcl_SetByteArrayLength(obj, NIST_HEADERSIZE);
       memcpy(p, buf, NIST_HEADERSIZE);
-#endif
     }
   }
   s->inByteOrder = SNACK_NATIVE;
@@ -1547,12 +1537,10 @@ GetSdHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
     if (useOldObjAPI) {
       s->length = obj->length / s->sampsize + s->loadOffset;
     } else {
-#ifdef TCL_81_API
       Tcl_Size length = 0;
       
       Tcl_GetByteArrayFromObj(obj, &length);
       s->length = length / s->sampsize + s->loadOffset;
-#endif
     }
   }
   s->length /= s->nchannels;
@@ -1694,12 +1682,10 @@ GetAuHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
     if (useOldObjAPI) {
       nsamp = (obj->length - hlen) / (s->sampsize * s->nchannels);
     } else {
-#ifdef TCL_81_API
       Tcl_Size length = 0;
       
       Tcl_GetByteArrayFromObj(obj, &length);
       nsamp = (length - hlen) / (s->sampsize * s->nchannels);
-#endif
     }
   }
   if (s->encoding != SNACK_DOUBLE) {
@@ -1768,10 +1754,8 @@ PutAuHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
       Tcl_SetObjLength(obj, AU_HEADERSIZE);
       memcpy(obj->bytes, buf, AU_HEADERSIZE);
     } else {
-#ifdef TCL_81_API
       unsigned char *p = Tcl_SetByteArrayLength(obj, AU_HEADERSIZE);
       memcpy(p, buf, AU_HEADERSIZE);
-#endif
     }
   }
 
@@ -1915,12 +1899,10 @@ GetWavHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
     if (useOldObjAPI) {
       nsampfile = (obj->length - s->headSize) / (s->sampsize * s->nchannels);
     } else {
-#ifdef TCL_81_API
       Tcl_Size length = 0;
       
       Tcl_GetByteArrayFromObj(obj, &length);
       nsampfile = (length - s->headSize) / (s->sampsize * s->nchannels);
-#endif
     }
     if (nsampfile < nsamp || nsamp == 0) {
       nsamp = nsampfile;
@@ -2009,10 +1991,8 @@ PutWavHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
       Tcl_SetObjLength(obj, SNACK_WAV_HEADERSIZE);
       memcpy(obj->bytes, buf, SNACK_WAV_HEADERSIZE);
     } else {
-#ifdef TCL_81_API
       unsigned char *p = Tcl_SetByteArrayLength(obj, SNACK_WAV_HEADERSIZE);
       memcpy(p, buf, SNACK_WAV_HEADERSIZE);
-#endif
     }
   }
   s->inByteOrder = SNACK_LITTLEENDIAN;
@@ -2208,10 +2188,8 @@ PutAiffHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
       Tcl_SetObjLength(obj, SNACK_AIFF_HEADERSIZE);
       memcpy(obj->bytes, buf, SNACK_AIFF_HEADERSIZE);
     } else {
-#ifdef TCL_81_API
       unsigned char *p = Tcl_SetByteArrayLength(obj, SNACK_AIFF_HEADERSIZE);
       memcpy(p, buf, SNACK_AIFF_HEADERSIZE);
-#endif
     }
   }
   s->inByteOrder = SNACK_BIGENDIAN;
@@ -2330,12 +2308,10 @@ GetCslHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
     if (useOldObjAPI) {
       nsampfile = (obj->length - s->headSize) / (s->sampsize * s->nchannels);
     } else {
-#ifdef TCL_81_API
       Tcl_Size length = 0;
       
       Tcl_GetByteArrayFromObj(obj, &length);
       nsampfile = (length - s->headSize) / (s->sampsize * s->nchannels);
-#endif
     }
     if (nsampfile < nsamp || nsamp == 0) {
       nsamp = nsampfile;
@@ -2406,10 +2382,8 @@ PutCslHeader(Sound *s, Tcl_Interp *interp, Tcl_Channel ch, Tcl_Obj *obj,
       Tcl_SetObjLength(obj, SNACK_CSL_HEADERSIZE);
       memcpy(obj->bytes, buf, SNACK_CSL_HEADERSIZE);
     } else {
-#ifdef TCL_81_API
       unsigned char *p = Tcl_SetByteArrayLength(obj, SNACK_CSL_HEADERSIZE);
       memcpy(p, buf, SNACK_CSL_HEADERSIZE);
-#endif
     }
   }
   s->inByteOrder = SNACK_LITTLEENDIAN;
@@ -2434,9 +2408,6 @@ SnackOpenFile(openProc *openProc, Sound *s, Tcl_Interp *interp,
       return TCL_ERROR;
     }
     Tcl_SetChannelOption(interp, *ch, "-translation", "binary");
-#ifdef TCL_81_API
-    Tcl_SetChannelOption(interp, *ch, "-encoding", "binary");
-#endif
   } else {
     return((openProc)(s, interp, ch, mode));
   }
@@ -3134,9 +3105,6 @@ GetHeader(Sound *s, Tcl_Interp *interp, Tcl_Obj *obj)
     ch = Tcl_OpenFileChannel(interp, s->fcname, "r", 0);
     if (ch != NULL) {
       Tcl_SetChannelOption(interp, ch, "-translation", "binary");
-#ifdef TCL_81_API
-      Tcl_SetChannelOption(interp, ch, "-encoding", "binary");
-#endif
       if ((len = Tcl_Read(ch, (char *)s->tmpbuf, buflen)) > 0) {
 	Tcl_Close(interp, ch);
 	ch = NULL;
@@ -3153,13 +3121,11 @@ GetHeader(Sound *s, Tcl_Interp *interp, Tcl_Obj *obj)
       len = min(obj->length, buflen);
       memcpy((char *)s->tmpbuf, obj->bytes, len);
     } else {
-#ifdef TCL_81_API
       Tcl_Size length = 0;
       
       ptr = Tcl_GetByteArrayFromObj(obj, &length);
       len = min(length, buflen);
       memcpy((char *)s->tmpbuf, ptr, len);
-#endif
     }
   }
   if (s->forceFormat == 0) {

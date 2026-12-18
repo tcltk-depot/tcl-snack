@@ -2017,9 +2017,6 @@ OpenOggFile(Sound *s, Tcl_Interp *interp, Tcl_Channel *ch, char *mode)
     return TCL_ERROR;
   } 
   Tcl_SetChannelOption(interp, *ch, "-translation", "binary");
-#ifdef TCL_81_API
-  Tcl_SetChannelOption(interp, *ch, "-encoding", "binary");
-#endif
 
   if (s->extHead2 != NULL && s->extHead2Type != SNACK_OGG_INT) {
     Snack_FileFormat *ff;

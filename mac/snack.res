@@ -21,7 +21,7 @@
 
 load [file join $dir snack.shlb]
 
-package provide snack 2.2.12
+package provide snack 2.2.13
 
 # Set playback latency according to the environment variable PLAYLATENCY
 

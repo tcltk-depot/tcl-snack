@@ -1279,9 +1279,6 @@ playCmd(Sound *s, Tcl_Interp *interp, int objc,	Tcl_Obj *const objv[])
   if (snackDumpFile) {
     snackDumpCh = Tcl_OpenFileChannel(interp, snackDumpFile, "w", 438);
     Tcl_SetChannelOption(interp, snackDumpCh, "-translation", "binary");
-#ifdef TCL_81_API
-    Tcl_SetChannelOption(interp, snackDumpCh, "-encoding", "binary");
-#endif
   }
   globalRate = rate;
   globalOutWidth = devChannels;
@@ -1477,9 +1474,6 @@ recordCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
       return TCL_ERROR;
     }
     Tcl_SetChannelOption(interp, s->rwchan, "-translation", "binary");
-#ifdef TCL_81_API
-    Tcl_SetChannelOption(interp, s->rwchan, "-encoding", "binary");
-#endif
     if (!(mode & TCL_WRITABLE)) {
       Tcl_AppendResult(interp, "channel \"", s->fcname, 
 		       "\" wasn't opened for writing", NULL);

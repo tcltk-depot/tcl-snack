@@ -22,9 +22,6 @@ proc PlayFile {file hostport} {
     exit
   }
   fconfigure $fd -translation binary
-  if {$::tcl_version > 8.0} {
-    fconfigure $fd -encoding binary
-  }
 
   # Quick way to set both host and port
 
@@ -37,9 +34,6 @@ proc PlayFile {file hostport} {
     exit
   }
   fconfigure $sock -translation binary -blocking 1
-  if {$::tcl_version > 8.0} {
-    fconfigure $sock -encoding binary
-  }
 
   # Notify the server that a play operation is due
     

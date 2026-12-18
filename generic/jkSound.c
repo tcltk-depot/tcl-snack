@@ -1230,9 +1230,6 @@ configureCmd(Sound *s, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 	}
 	if (s->rwchan != NULL) {
 	  Tcl_SetChannelOption(interp, s->rwchan, "-translation", "binary");
-#ifdef TCL_81_API
-	  Tcl_SetChannelOption(interp, s->rwchan, "-encoding", "binary");
-#endif
 	}
       }
     }
@@ -1963,9 +1960,6 @@ ParseSoundCmd(ClientData cdata, Tcl_Interp *interp, int objc,
       }
       if (s->rwchan != NULL) {
 	Tcl_SetChannelOption(interp, s->rwchan, "-translation", "binary");
-#ifdef TCL_81_API
-	Tcl_SetChannelOption(interp, s->rwchan, "-encoding", "binary");
-#endif
       }
     }
   }

@@ -46,4 +46,4 @@
 #include "jkAudIO.h"
 
 #define SNACK_VERSION     "2.2"
-#define SNACK_PATCH_LEVEL "2.2.12"
+#define SNACK_PATCH_LEVEL "2.2.13"

@@ -7,42 +7,39 @@ if {[lsearch [namespace children] ::tcltest] == -1} {
     package require tcltest
     namespace import ::tcltest::*
 }
+source [file join [file dirname [info script]] constraints.tcl]
 
 test dbpower-1.1 {dBPowerSpectrum command} {
   set s [snack::sound snd -load ex1.wav]
-  set tcl_precision 5
   set res [$s dBPowerSpectrum -start 0 -fftlength 32 -windowlength 32 \
 	-channel 0 -preemphasisfactor 0.97]
   $s destroy
-  set res
-} {-76.131 -82.843 -107.69 -102.82 -101.37 -102.09 -95.375 -95.568 -95.339 -98.854 -101.56 -98.987 -126.39 -106.92 -107.49 -105.77}
+  floatListsIdent $res {-76.131 -82.843 -107.69 -102.82 -101.37 -102.09 -95.375 -95.568 -95.339 -98.854 -101.56 -98.987 -126.39 -106.92 -107.49 -105.77}
+} true
 
 test dbpower-1.2 {dBPowerSpectrum command, -end option} {
   set s [snack::sound snd -load ex1.wav]
-  set tcl_precision 5
   set res [$s dBPowerSpectrum -start 1000 -end 2000 -fftlength 32 \
 	-windowlength 32]
   $s destroy
-  set res
-} {-44.938 -51.981 -83.818 -91.582 -95.218 -97.588 -97.686 -99.849 -99.143 -100.16 -102.67 -102.81 -102.91 -104.24 -104.26 -107.86}
+  floatListsIdent $res {-44.938 -51.981 -83.818 -91.582 -95.218 -97.588 -97.686 -99.849 -99.143 -100.16 -102.67 -102.81 -102.91 -104.24 -104.26 -107.86}
+} true
 
 test dbpower-1.3 {dBPowerSpectrum command, -end and -skip options} {
   set s [snack::sound snd -load ex1.wav]
-  set tcl_precision 5
   set res [$s dBPowerSpectrum -start 1000 -end 2000 -skip 10 -fftlength 32 \
 	-windowlength 32]
   $s destroy
-  set res
-} {-44.939 -51.993 -84.497 -91.109 -94.957 -97.564 -98.45 -99.985 -99.593 -99.321 -102.01 -103.28 -104.12 -105.15 -104.44 -106.91}
+  floatListsIdent $res {-44.939 -51.993 -84.497 -91.109 -94.957 -97.564 -98.45 -99.985 -99.593 -99.321 -102.01 -103.28 -104.12 -105.15 -104.44 -106.91}
+} true
 
 test dbpower-1.4 {dBPowerSpectrum command, -channel -1} {
   set s [snack::sound snd -load ex1.wav]
-  set tcl_precision 5
   set res [$s dBPowerSpectrum -start 0 -end 1 -fftlength 32 -windowlength 32 \
 	 -channel -1]
   $s destroy
-  set res
-} {-46.206 -53.295 -86.135 -95.745 -95.521 -98.841 -98.824 -96.341 -98.931 -102.45 -104.78 -104.59 -116.6 -110.38 -115.77 -109.94}
+  floatListsIdent $res {-46.206 -53.295 -86.135 -95.745 -95.521 -98.841 -98.824 -96.341 -98.931 -102.45 -104.78 -104.59 -116.6 -110.38 -115.77 -109.94}
+} true
 
 test dbpower-2.1 {dBPowerSpectrum command, bad -fftlength option} {
   set s [snack::sound snd -load ex1.wav]
@@ -81,12 +78,11 @@ test dbpower-2.5 {dBPowerSpectrum command, bad -end option} {
 
 test dbpower-3.1 {dBPowerSpectrum command, -windowtype option} {
   set s [snack::sound snd -load ex1.wav]
-  set tcl_precision 5
   set res [$s dBPowerSpectrum -start 1000 -end 2000 -skip 10 -fftlength 32 \
 	-windowlength 32 -windowtype hanning]
   $s destroy
-  set res
-} {-45.649 -51.27 -83.822 -90.784 -94.893 -97.554 -98.568 -100.2 -99.748 -99.653 -102.17 -103.53 -104.44 -105.31 -104.91 -107.19}
+  floatListsIdent $res {-45.649 -51.27 -83.822 -90.784 -94.893 -97.554 -98.568 -100.2 -99.748 -99.653 -102.17 -103.53 -104.44 -105.31 -104.91 -107.19}
+} true
 
 test dbpower-4.1 {dBPowerSpectrum command, bad -end option} {
   set s [snack::sound snd -load ex1.wav]

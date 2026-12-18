@@ -39,7 +39,6 @@
 #define MAC
 #define USE_TCL_STUBS
 #define USE_TK_STUBS
-#define TCL_81_API
 
 /*
  * The following defines control the behavior of the Macintosh

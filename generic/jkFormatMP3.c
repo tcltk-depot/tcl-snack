@@ -39,7 +39,7 @@ static char *gblOutputbuf;
 static char *gblReadbuf;
 static int gblBufind = 0;
 static Tcl_Channel gblGch;
-static int fool_opt = 0;
+static size_t fool_opt = 0;
 extern int debugLevel;
 
 extern int useOldObjAPI;
@@ -1891,7 +1891,7 @@ void poly(mp3Info* ext, const int ch,int f) {
 
       if (nch == 2) {
 
-         fool_opt = (int) u_p;
+         fool_opt = (size_t) u_p;
 
          switch (start) {
 #if !defined(MEDIUM_STEREO_CACHE) && !defined(SMALL_STEREO_CACHE)
@@ -3418,11 +3418,9 @@ int
       if (useOldObjAPI) {
          totalFrames = (obj->length - (offset + ID3Extra)) / Si->bytesPerFrame;
       } else {
-#ifdef TCL_81_API
          Tcl_Size length = 0;
          Tcl_GetByteArrayFromObj(obj, &length);
          totalFrames = (length - (offset + ID3Extra)) / Si->bytesPerFrame;
-#endif
       }
    }
 
@@ -3750,9 +3748,6 @@ OpenMP3File(Sound *S, Tcl_Interp *interp, Tcl_Channel *ch, char *mode)
     return TCL_ERROR;
   }
   Tcl_SetChannelOption(interp, *ch, "-translation", "binary");
-#ifdef TCL_81_API
-  Tcl_SetChannelOption(interp, *ch, "-encoding", "binary");
-#endif
 
   if (S->debug > 2) Snack_WriteLog("    Exit OpenMP3File\n");
 
