@@ -13,7 +13,7 @@ for i in $RESULT; do
 # 	echo "THIS ONE is $i"
 	LEN=`expr length "$i"`
 # 	echo "LEN is $LEN"
-	END=`expr $LEN - 3`
+	END=`expr $LEN - 2`
 # 	echo "END is $END"
 	VERSION=`expr substr "$i" 2 $END`
     fi
